@@ -10,6 +10,9 @@ import os
 app = Flask(__name__)
 app.secret_key = 'schoolsphere-hackathon-secret-2024'
 
+# Ensure database is initialized even when running via gunicorn
+init_db()
+
 UPLOAD_FOLDER = os.path.join(app.root_path, 'static', 'uploads')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
@@ -800,5 +803,4 @@ def delete_doubt(doubt_id):
 
 
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True, port=5000)
