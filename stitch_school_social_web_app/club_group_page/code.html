@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SchoolPop | Robotics Club</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#515c70",
+                    "secondary": "#a02d70",
+                    "secondary-container": "#ffc0db",
+                    "outline": "#6c778c",
+                    "on-tertiary": "#fff1db",
+                    "tertiary-fixed-dim": "#edb210",
+                    "primary-fixed": "#ae8dff",
+                    "secondary-dim": "#912063",
+                    "on-tertiary-container": "#563e00",
+                    "error-container": "#f74b6d",
+                    "on-error": "#ffefef",
+                    "on-tertiary-fixed-variant": "#614700",
+                    "inverse-primary": "#a078ff",
+                    "inverse-surface": "#040e1f",
+                    "error": "#b41340",
+                    "on-primary-fixed-variant": "#370086",
+                    "on-primary-fixed": "#000000",
+                    "tertiary-fixed": "#fcc025",
+                    "on-secondary": "#ffeff3",
+                    "surface-container-highest": "#cdddfe",
+                    "primary-dim": "#5e26c7",
+                    "on-secondary-fixed": "#690045",
+                    "surface-variant": "#cdddfe",
+                    "surface-tint": "#6a37d4",
+                    "primary": "#6a37d4",
+                    "tertiary-dim": "#674b00",
+                    "inverse-on-surface": "#929db4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ecf1ff",
+                    "surface-container": "#dee8ff",
+                    "on-tertiary-fixed": "#3d2b00",
+                    "background": "#f4f6ff",
+                    "surface": "#f4f6ff",
+                    "on-secondary-fixed-variant": "#922164",
+                    "primary-fixed-dim": "#a27cff",
+                    "primary-container": "#ae8dff",
+                    "on-error-container": "#510017",
+                    "surface-bright": "#f4f6ff",
+                    "surface-container-high": "#d5e3ff",
+                    "tertiary": "#755600",
+                    "on-background": "#242f41",
+                    "tertiary-container": "#fcc025",
+                    "on-surface": "#242f41",
+                    "error-dim": "#a70138",
+                    "surface-dim": "#c3d5f8",
+                    "on-primary-container": "#2b006e",
+                    "on-primary": "#f8f0ff",
+                    "secondary-fixed-dim": "#ffabd1",
+                    "secondary-fixed": "#ffc0db",
+                    "outline-variant": "#a2adc4",
+                    "on-secondary-container": "#86155a"
+            },
+            "fontFamily": {
+                    "headline": ["Outfit", "sans-serif"],
+                    "body": ["Plus Jakarta Sans", "sans-serif"],
+                    "label": ["Plus Jakarta Sans", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #FFFDF5;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1E293B;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .sticker-shadow {
+        box-shadow: 4px 4px 0px 0px #1E293B;
+      }
+      .sticker-shadow-lg {
+        box-shadow: 8px 8px 0px 0px #1E293B;
+      }
+      .candy-button-shadow {
+        box-shadow: 4px 4px 0px 0px #1E293B;
+      }
+      .candy-button-active:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px 0px #1E293B;
+      }
+      .squiggles {
+        background-image: radial-gradient(#F472B6 2px, transparent 2px);
+        background-size: 24px 24px;
+      }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-secondary-container">
+<!-- TopNavBar -->
+<nav class="w-full border-b-2 border-[#1E293B] sticky top-0 z-50 bg-[#FFFDF5] dark:bg-slate-900">
+<div class="flex justify-between items-center w-full px-6 h-20 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-[#8B5CF6] uppercase dark:text-[#AE8DFF] font-headline">SchoolPop</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-label" href="#">Dashboard</a>
+<a class="text-[#8B5CF6] border-b-4 border-[#8B5CF6] pb-1 font-bold hover:text-[#F472B6] transition-colors duration-200 font-label" href="#">Clubs</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-label" href="#">Calendar</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-label" href="#">Profile</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#1E293B] hover:text-[#8B5CF6] transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#1E293B] hover:text-[#8B5CF6] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Student avatar" class="w-10 h-10 rounded-full border-2 border-[#1E293B] sticker-shadow" data-alt="Close up portrait of a smiling young college student with curly hair in a vibrant yellow hoodie" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJSqd3XSFnJOpbd7Lh3twNC7oJHUUzFGAEINV8QFM8JVBqbQJJPikSF7N8czFrDTPdJqBlRIiNwx8eYEXcv_F609cn0aHphimFYS2yk6QSFD7dMOZW8r8rYPMMeoObSFHfSJJyFKeiUksV-3kcntRJuG9-VontOmGoGSO-SYbO0VkTjlNadaW5O37X25p_c4MSU4Xz_txfu9phfU_kMp14cK0Hh71FnppaJVi6npRhm_jnQqg-BYfnZxTV8ekCDkUN-03-a6meTAY"/>
+</div>
+</div>
+</nav>
+<main class="relative overflow-hidden">
+<!-- Decorative Primitive Background Shapes -->
+<div class="absolute top-20 -left-20 w-64 h-64 bg-primary-container opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-40 right-10 w-32 h-32 bg-secondary-container opacity-30 rotate-12 squiggles pointer-events-none rounded-xl"></div>
+<div class="absolute bottom-20 left-1/4 w-48 h-48 border-[12px] border-tertiary-container opacity-20 rounded-full pointer-events-none"></div>
+<div class="max-w-screen-xl mx-auto px-6 py-12 relative z-10">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded-full border-2 border-[#1E293B] sticker-shadow font-bold text-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        Engineering Dept
+                    </div>
+<h1 class="text-6xl md:text-8xl font-black font-headline tracking-tighter text-[#1E293B]">Robotics<br/><span class="text-primary">Society</span></h1>
+<p class="text-xl text-on-surface-variant max-w-xl font-medium leading-relaxed">
+                        Building the future, one circuit at a time. Join us every Tuesday and Thursday in Lab 402 for hands-on mechanical engineering and AI development.
+                    </p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-6">
+<button class="group relative px-12 py-5 bg-[#8B5CF6] text-white font-black text-2xl rounded-xl border-2 border-[#1E293B] sticker-shadow-lg candy-button-active hover:bg-[#7C3AED] transition-all flex items-center gap-3">
+                        Join Club
+                        <span class="material-symbols-outlined text-3xl group-hover:translate-x-1 transition-transform" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+<div class="flex items-center -space-x-4">
+<img alt="Member avatar" class="w-12 h-12 rounded-full border-2 border-[#1E293B] sticker-shadow bg-white" data-alt="Portrait of a young woman with glasses smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnPu9Z7h2hvO_6KNHwJ9qVdNO_vwdUS5P1ZNoQ4_4z1mRdQ6c9rXtwQ_Feo32JARFsR2LpbM7LCzaMgDjJTOS-y8mdqdwzr3UOAW2oNUmPj2QsPqQSJP8fiOrJ1Ec9J4XrLW1dagoamBGHnymivL5egNVnCv7jifNk9y2ojI1rKxExCT-CBChX8t28UT8u9vsbxOHEnxyPb16xdTSNz_nJj8__KsReWluHQz_jbxn2wpiK69o_KaxWMiavTWwTqg7QsxsLD2ONBdY"/>
+<img alt="Member avatar" class="w-12 h-12 rounded-full border-2 border-[#1E293B] sticker-shadow bg-white" data-alt="Portrait of a young man with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvtLQ5OIjMWjYxeQVM-riKMSx2wwLqj_B_E6NEx8Kd48fBv0cCTsU6ED7v3N02_eaS67kg4FbqfL8DTqbozQhLu8ZacMHilC__6K8jAL20oOVp4zSZ1SRPLi1YxjYlIdUYa8M2sgBY4SENRDAy3ef9vZzQY1ypuiNDCyXHvfl-xUCXfNzb_1YkawJJlzErsJzAWR1cEvmo41OYwPd4j790qI1dJN5axDQARfOwOuFpCtKjNE4xeWQPKivJ6Zpq0yJib03vXRqZ52c"/>
+<img alt="Member avatar" class="w-12 h-12 rounded-full border-2 border-[#1E293B] sticker-shadow bg-white" data-alt="Portrait of a young woman with braided hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqseTWNTFVlHwX3mN59kbSj-Yul4-VNAEg_onrAhDOZc5ALeHZAYMV2pXKH5jyuw7ELZZDpwDHz-tEYTdDz0QOwv5BpToGb4JqwOW1RxURSyAU1HHSn1Q5-SM1NVwnImORN6bKGAJSK-ZqpSf69wugkfyHfcFhmwZzWnS6zxj5M7FwPmMaAcAR97uMyfx9ko2rj7dMIL8GJGJxEtTL_GWZjlMTHLpA46_IHJlQ0BQT9HOvZn5X5O8WIg0LQPRuJSmhFNqW_-JKMxg"/>
+<div class="w-12 h-12 rounded-full border-2 border-[#1E293B] bg-surface-container-highest flex items-center justify-center font-bold text-[#1E293B] sticker-shadow">+42</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Recent Activity Feed (Main Content) -->
+<div class="md:col-span-8 space-y-8">
+<div class="flex items-center justify-between">
+<h2 class="text-3xl font-black font-headline tracking-tight text-[#1E293B]">Recent Activity</h2>
+<button class="text-[#8B5CF6] font-bold flex items-center gap-1 hover:underline">
+                            View Archive
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Activity Card 1 -->
+<div class="bg-white rounded-2xl border-2 border-[#1E293B] sticker-shadow p-6 flex gap-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="w-24 h-24 rounded-xl bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-primary-container" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-black uppercase text-secondary tracking-widest">Workshop Update</span>
+<span class="text-sm text-on-surface-variant font-medium">2 hours ago</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Mars Rover Prototype Testing</h3>
+<p class="text-on-surface-variant line-clamp-2">The suspension team successfully tested the rocker-bogie mechanism on simulated sandy terrain today. Full report in the discord!</p>
+</div>
+</div>
+<!-- Activity Card 2 -->
+<div class="bg-white rounded-2xl border-2 border-[#1E293B] sticker-shadow p-6 flex gap-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="w-24 h-24 rounded-xl bg-tertiary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container" data-icon="military_tech">military_tech</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-black uppercase text-tertiary tracking-widest">Competition</span>
+<span class="text-sm text-on-surface-variant font-medium">Yesterday</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Regional Finals: 1st Place!</h3>
+<p class="text-on-surface-variant line-clamp-2">Incredible performance by the autonomous navigation team. We've qualified for the national championships in San Francisco!</p>
+</div>
+</div>
+<!-- Activity Card 3 -->
+<div class="bg-white rounded-2xl border-2 border-[#1E293B] sticker-shadow p-6 flex gap-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="w-24 h-24 rounded-xl bg-secondary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-black uppercase text-secondary tracking-widest">Inventory</span>
+<span class="text-sm text-on-surface-variant font-medium">3 days ago</span>
+</div>
+<h3 class="text-xl font-bold mb-2">New Components Arrived</h3>
+<p class="text-on-surface-variant line-clamp-2">Shipment of Raspberry Pi 5s and LiDAR sensors is here. Members can pick up their assigned kits starting Friday.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="md:col-span-4 space-y-8">
+<!-- Upcoming Meetup Sticker -->
+<div class="bg-[#FBBF24] rounded-2xl border-2 border-[#1E293B] sticker-shadow-lg p-6 rotate-1">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined p-2 bg-white rounded-lg border-2 border-[#1E293B]" data-icon="event">event</span>
+<h2 class="text-2xl font-black font-headline tracking-tight">Next Lab</h2>
+</div>
+<div class="space-y-4">
+<div>
+<p class="font-bold text-sm uppercase text-on-tertiary-container/60">Date &amp; Time</p>
+<p class="text-lg font-black">Thursday, Oct 24 • 4:00 PM</p>
+</div>
+<div>
+<p class="font-bold text-sm uppercase text-on-tertiary-container/60">Location</p>
+<p class="text-lg font-black">Engineering Wing, Lab 402</p>
+</div>
+<button class="w-full bg-[#1E293B] text-white py-3 rounded-xl font-bold hover:bg-black transition-colors">Set Reminder</button>
+</div>
+</div>
+<!-- Club Statistics -->
+<div class="bg-surface-container-low rounded-2xl border-2 border-[#1E293B] sticker-shadow p-6 space-y-6">
+<h2 class="text-2xl font-black font-headline">Club Vitals</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-xl border-2 border-[#1E293B]">
+<p class="text-3xl font-black text-primary">12</p>
+<p class="text-xs font-bold uppercase text-on-surface-variant">Active Robots</p>
+</div>
+<div class="bg-white p-4 rounded-xl border-2 border-[#1E293B]">
+<p class="text-3xl font-black text-secondary">84</p>
+<p class="text-xs font-bold uppercase text-on-surface-variant">Pizza Slices/Mo</p>
+</div>
+<div class="bg-white p-4 rounded-xl border-2 border-[#1E293B]">
+<p class="text-3xl font-black text-tertiary">1.2k</p>
+<p class="text-xs font-bold uppercase text-on-surface-variant">Lines of Code</p>
+</div>
+<div class="bg-white p-4 rounded-xl border-2 border-[#1E293B]">
+<p class="text-3xl font-black text-on-primary-container">4</p>
+<p class="text-xs font-bold uppercase text-on-surface-variant">National Trophies</p>
+</div>
+</div>
+</div>
+<!-- Tags/Topics -->
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-white border-2 border-[#1E293B] sticker-shadow rounded-lg text-sm font-bold">#Arduino</span>
+<span class="px-3 py-1.5 bg-white border-2 border-[#1E293B] sticker-shadow rounded-lg text-sm font-bold">#Python</span>
+<span class="px-3 py-1.5 bg-white border-2 border-[#1E293B] sticker-shadow rounded-lg text-sm font-bold">#3DPrinting</span>
+<span class="px-3 py-1.5 bg-white border-2 border-[#1E293B] sticker-shadow rounded-lg text-sm font-bold">#AI</span>
+<span class="px-3 py-1.5 bg-white border-2 border-[#1E293B] sticker-shadow rounded-lg text-sm font-bold">#ComputerVision</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-secondary text-white rounded-full border-2 border-[#1E293B] sticker-shadow-lg candy-button-active hover:scale-110 transition-transform flex items-center justify-center z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

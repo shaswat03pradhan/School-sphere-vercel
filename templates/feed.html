@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere | Feed & Discussion{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Side Navigation -->
+    <aside
+        class="hidden lg:flex flex-col h-screen fixed left-0 top-0 pt-24 bg-[#ECF1FF] border-r-2 border-[#1E293B] w-64 z-40">
+        <div class="px-6 mb-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-12 h-12 rounded-full border-2 border-[#1E293B] flex items-center justify-center font-bold text-white text-lg"
+                    style="background: {{ current_user.avatar_color }}">
+                    {{ current_user.name[0] }}
+                </div>
+                <div>
+                    <p class="font-headline font-black text-[#1E293B] text-lg">{{ current_user.name }}</p>
+                    <p class="text-xs font-semibold text-[#1E293B] opacity-60 capitalize">{{ current_user.role }}</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-2 px-2">
+            <a class="flex items-center gap-3 text-[#1E293B] p-3 font-semibold hover:bg-[#F472B6] hover:text-white transition-colors rounded-lg"
+                href="/dashboard">
+                <span class="material-symbols-outlined">home</span> Dashboard
+            </a>
+            <a class="flex items-center gap-3 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B] rounded-lg mx-2 px-4 py-3 font-semibold"
+                href="/feed">
+                <span class="material-symbols-outlined">dynamic_feed</span> Feed
+            </a>
+            <a class="flex items-center gap-3 text-[#1E293B] p-3 font-semibold hover:bg-[#F472B6] hover:text-white transition-colors rounded-lg"
+                href="/clubs">
+                <span class="material-symbols-outlined">group</span> Clubs
+            </a>
+            <a class="flex items-center gap-3 text-[#1E293B] p-3 font-semibold hover:bg-[#F472B6] hover:text-white transition-colors rounded-lg"
+                href="/calendar">
+                <span class="material-symbols-outlined">calendar_month</span> Events
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Canvas -->
+    <main class="flex-1 lg:ml-64 px-4 py-8 max-w-7xl mx-auto flex flex-col md:flex-row gap-8 pb-20 md:pb-8">
+        <!-- Central Feed -->
+        <section class="flex-1 space-y-8">
+            <!-- Post Composer -->
+            <div class="neo-card p-6 rounded-xl">
+                <h2 class="font-headline text-2xl font-bold mb-4">Post Something</h2>
+                <textarea id="post-content"
+                    class="w-full p-4 border-2 border-[#1E293B] rounded-lg font-body focus:ring-0 focus:border-[#8B5CF6] mb-4 bg-white resize-none"
+                    placeholder="Ask a question or share an update..." rows="3"></textarea>
+                <div id="mod-warning"
+                    class="hidden mb-4 p-3 bg-error-container border-2 border-[#1E293B] rounded-lg text-sm font-bold">
+                </div>
+                <div class="flex flex-wrap justify-between items-center gap-4">
+                    <div class="flex gap-2 items-center">
+                        <span
+                            class="flex items-center gap-2 px-4 py-2 border-2 border-[#1E293B] rounded-full font-bold text-sm text-outline">
+                            <span class="material-symbols-outlined text-sm">shield</span> AI Moderated
+                        </span>
+                        <label class="cursor-pointer flex items-center gap-2 px-4 py-2 border-2 border-[#1E293B] rounded-full font-bold text-sm bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+                            <span class="material-symbols-outlined text-sm">image</span> Add Image
+                            <input type="file" id="post-image" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <button onclick="createPost()"
+                        class="bg-[#8B5CF6] text-white px-8 py-2 rounded-full font-bold border-2 border-[#1E293B] neo-shadow-xs candy-button">Post</button>
+                </div>
+            </div>
+
+            <!-- Posts -->
+            <div id="posts-container">
+                {% for item in posts %}
+                <div class="neo-card p-6 rounded-xl relative overflow-hidden mb-6" id="post-{{ item.post.id }}">
+                    {% if item.post.is_flagged %}
+                    <div
+                        class="absolute top-0 right-0 bg-error-container px-3 py-1 rounded-bl-lg border-l-2 border-b-2 border-[#1E293B] text-xs font-black uppercase">
+                        ⚠️ Flagged</div>
+                    {% endif %}
+
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full border-2 border-[#1E293B] flex items-center justify-center font-bold text-white text-sm"
+                            style="background: {{ item.post.avatar_color }}">
+                            {{ item.post.author_name[0] }}
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-[#1E293B]">{{ item.post.author_name }}</p>
+                            <p class="text-xs text-[#1E293B] opacity-60">{{ item.post.created_at }}</p>
+                        </div>
+                        <span
+                            class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest border-2 border-[#1E293B] neo-shadow-xs
+                            {% if item.post.author_role == 'teacher' %}bg-[#34D399]{% else %}bg-[#8B5CF6] text-white{% endif %}">
+                            {{ item.post.author_role }}
+                        </span>
+                        {% if current_user.role == 'teacher' or current_user.id == item.post.user_id %}
+                        <button onclick="deletePost({{ item.post.id }})"
+                            class="text-[#1E293B] hover:text-error transition-colors p-1" title="Delete post">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                        </button>
+                        {% endif %}
+                    </div>
+
+                    <p class="font-body text-lg mb-4">{{ item.post.content }}</p>
+
+                    {% if item.post.image_url %}
+                    <div class="mb-4 rounded-xl border-2 border-[#1E293B] overflow-hidden">
+                        <img src="{{ item.post.image_url }}" alt="Post image" class="w-full h-auto object-cover max-h-96">
+                    </div>
+                    {% endif %}
+
+                    <div class="flex items-center gap-6 text-[#1E293B] mb-4">
+                        <button onclick="toggleLike({{ item.post.id }})" class="flex items-center gap-1 font-bold group"
+                            id="like-btn-{{ item.post.id }}">
+                            <span class="material-symbols-outlined text-xl group-hover:text-red-500 transition-colors"
+                                style="font-variation-settings: 'FILL' {{ 1 if item.post.user_liked else 0 }}; {% if item.post.user_liked %}color: #F472B6;{% endif %}">favorite</span>
+                            <span id="like-count-{{ item.post.id }}">{{ item.post.like_count }}</span>
+                        </button>
+                        <button onclick="toggleComments({{ item.post.id }})" class="flex items-center gap-1 font-bold">
+                            <span class="material-symbols-outlined text-xl">comment</span>
+                            <span id="comment-count-{{ item.post.id }}">{{ item.post.comment_count }}</span>
+                        </button>
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div id="comments-{{ item.post.id }}" class="border-t-2 border-[#1E293B]/10 pt-4 space-y-3">
+                        {% for comment in item.comments %}
+                        <div class="flex gap-3" id="comment-{{ comment.id }}">
+                            <div class="w-8 h-8 rounded-full border-2 border-[#1E293B] flex items-center justify-center font-bold text-xs text-white shrink-0"
+                                style="background: {{ comment.avatar_color }}">
+                                {{ comment.author_name[0] }}
+                            </div>
+                            <div class="bg-surface-container-low p-3 rounded-lg flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <p class="text-xs font-bold">{{ comment.author_name }}</p>
+                                    <span
+                                        class="text-[10px] font-bold uppercase {% if comment.author_role == 'teacher' %}text-[#34D399]{% else %}text-[#8B5CF6]{% endif %}">{{
+                                        comment.author_role }}</span>
+                                    {% if comment.is_flagged %}
+                                    <span class="text-[10px] font-bold text-error">⚠️ Flagged</span>
+                                    {% endif %}
+                                    {% if current_user.role == 'teacher' or current_user.id == comment.user_id %}
+                                    <button onclick="deleteComment({{ comment.id }}, {{ item.post.id }})"
+                                        class="ml-auto text-outline hover:text-error transition-colors">
+                                        <span class="material-symbols-outlined text-sm">close</span>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                                <p class="text-sm">{{ comment.content }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        <!-- Comment Input -->
+                        <div class="relative mt-3">
+                            <input
+                                class="neo-input w-full p-3 border-2 border-[#1E293B] rounded-xl font-body transition-all bg-white text-sm"
+                                placeholder="Add a comment..." type="text" id="comment-input-{{ item.post.id }}"
+                                onkeypress="if(event.key==='Enter')addComment({{ item.post.id }})" />
+                            <button onclick="addComment({{ item.post.id }})"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-[#F472B6] font-black text-sm hover:text-[#8B5CF6] transition-colors">SEND</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not posts %}
+                <div class="neo-card p-8 rounded-xl text-center">
+                    <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">edit_note</span>
+                    <h3 class="font-headline font-bold text-xl mb-2">No posts yet!</h3>
+                    <p class="text-on-surface-variant">Be the first to start a discussion.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="w-full md:w-80 space-y-8">
+            <!-- Popular Clubs -->
+            <div class="neo-card p-6 rounded-xl">
+                <h2 class="font-headline text-xl font-black uppercase tracking-tight mb-6">Popular Clubs</h2>
+                <div class="space-y-4">
+                    {% for club in popular_clubs %}
+                    <a href="/clubs/{{ club.id }}"
+                        class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border-2 border-transparent hover:border-[#1E293B] transition-all cursor-pointer">
+                        <div class="w-10 h-10 rounded-md flex items-center justify-center text-white border-2 border-[#1E293B]"
+                            style="background: {{ club.color }}">
+                            <span class="material-symbols-outlined">{{ club.icon }}</span>
+                        </div>
+                        <div>
+                            <p class="font-bold leading-none">{{ club.name }}</p>
+                            <p class="text-[10px] font-semibold opacity-60">{{ club.member_count }} members</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Moderation Info -->
+            <div class="relative bg-[#ECF1FF] border-2 border-[#1E293B] p-6 rounded-2xl neo-shadow-sm">
+                <div
+                    class="absolute -top-4 -left-4 w-12 h-12 bg-[#F472B6] rounded-lg border-2 border-[#1E293B] flex items-center justify-center -rotate-6">
+                    <span class="material-symbols-outlined text-white"
+                        style="font-variation-settings: 'FILL' 1;">shield</span>
+                </div>
+                <h4 class="font-black font-headline text-[#1E293B] mb-2 mt-2">Safe Space 💜</h4>
+                <p class="text-sm font-medium text-on-surface-variant">All posts and comments are checked by AI
+                    moderation to keep SchoolSphere safe and respectful.</p>
+            </div>
+        </aside>
+    </main>
+</div>
+{% endblock %}

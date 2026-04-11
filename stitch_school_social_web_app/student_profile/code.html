@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Profile | SchoolPop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-surface-variant": "#515c70",
+                "secondary": "#a02d70",
+                "secondary-container": "#ffc0db",
+                "outline": "#6c778c",
+                "on-tertiary": "#fff1db",
+                "tertiary-fixed-dim": "#edb210",
+                "primary-fixed": "#ae8dff",
+                "secondary-dim": "#912063",
+                "on-tertiary-container": "#563e00",
+                "error-container": "#f74b6d",
+                "on-error": "#ffefef",
+                "on-tertiary-fixed-variant": "#614700",
+                "inverse-primary": "#a078ff",
+                "inverse-surface": "#040e1f",
+                "error": "#b41340",
+                "on-primary-fixed-variant": "#370086",
+                "on-primary-fixed": "#000000",
+                "tertiary-fixed": "#fcc025",
+                "on-secondary": "#ffeff3",
+                "surface-container-highest": "#cdddfe",
+                "primary-dim": "#5e26c7",
+                "on-secondary-fixed": "#690045",
+                "surface-variant": "#cdddfe",
+                "surface-tint": "#6a37d4",
+                "primary": "#6a37d4",
+                "tertiary-dim": "#674b00",
+                "inverse-on-surface": "#929db4",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#ecf1ff",
+                "surface-container": "#dee8ff",
+                "on-tertiary-fixed": "#3d2b00",
+                "background": "#f4f6ff",
+                "surface": "#f4f6ff",
+                "on-secondary-fixed-variant": "#922164",
+                "primary-fixed-dim": "#a27cff",
+                "primary-container": "#ae8dff",
+                "on-error-container": "#510017",
+                "surface-bright": "#f4f6ff",
+                "surface-container-high": "#d5e3ff",
+                "tertiary": "#755600",
+                "on-background": "#242f41",
+                "tertiary-container": "#fcc025",
+                "on-surface": "#242f41",
+                "error-dim": "#a70138",
+                "surface-dim": "#c3d5f8",
+                "on-primary-container": "#2b006e",
+                "on-primary": "#f8f0ff",
+                "secondary-fixed-dim": "#ffabd1",
+                "secondary-fixed": "#ffc0db",
+                "outline-variant": "#a2adc4",
+                "on-secondary-container": "#86155a"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "fontFamily": {
+                "headline": ["Outfit", "sans-serif"],
+                "body": ["Plus Jakarta Sans", "sans-serif"],
+                "label": ["Plus Jakarta Sans", "sans-serif"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dotted-pattern {
+            background-image: radial-gradient(#1E293B 2px, transparent 2px);
+            background-size: 24px 24px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 253, 245, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-[#FFFDF5] font-body text-on-background selection:bg-tertiary-container overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-[#FFFDF5] dark:bg-slate-900 border-b-2 border-[#1E293B] sticky top-0 z-50">
+<nav class="flex justify-between items-center w-full px-6 h-20 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-[#8B5CF6] uppercase dark:text-[#AE8DFF] font-headline">SchoolPop</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-headline" href="#">Dashboard</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-headline" href="#">Clubs</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-headline" href="#">Calendar</a>
+<a class="text-[#8B5CF6] border-b-4 border-[#8B5CF6] pb-1 font-bold hover:text-[#F472B6] transition-colors duration-200 font-headline" href="#">Profile</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#1E293B] hover:text-[#F472B6] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#1E293B] hover:text-[#F472B6] transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-[#1E293B] overflow-hidden bg-primary-container">
+<img alt="Student avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a friendly high school student with a modern haircut smiling in a bright campus setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ2YUElfudqAFzeQwbOAN80Tj2lFKhb2ZvNq7Fjk_Bvi7pDx8_pyIyQd84IlD6dlgTGkm1vxFxVaPPbDrktwtoxF6HOqwEptbGWk2DpirGt2lHehMzI9I8fQotDJsmTxOIrAkdiTByms9U50iD3DyvcnsdAe2x8xPsy5wgDg4mIwTguMRbWSRHpth3hxxCEv5B5-kBTrzlO5oOOyv0JiEZKWEcZnMM_Wj1Elu4wxP3o5zSxVoxGtJen7R_3U15pZXRLQiyDT3-odE"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="relative min-h-screen">
+<!-- Background Decorations -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-[#FBBF24] rounded-full opacity-20"></div>
+<div class="absolute bottom-40 -left-20 w-80 h-80 bg-[#FBBF24] rounded-full opacity-10"></div>
+<div class="absolute top-1/2 left-1/4 w-full h-full dotted-pattern opacity-5"></div>
+<div class="absolute top-20 left-10 w-16 h-16 border-4 border-[#F472B6] rounded-lg rotate-12 opacity-30"></div>
+<div class="absolute bottom-20 right-20 w-24 h-24 border-4 border-[#34D399] rounded-full opacity-30"></div>
+</div>
+<div class="max-w-6xl mx-auto px-6 py-12">
+<!-- Hero Sticker Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-16 items-start">
+<div class="md:col-span-5 relative">
+<!-- The "Sticker" Profile Card -->
+<div class="bg-white border-[3px] border-[#1E293B] rounded-2xl p-8 shadow-[8px_8px_0px_0px_#1E293B] transform -rotate-1 relative z-10">
+<div class="flex flex-col items-center text-center">
+<div class="w-40 h-40 rounded-full border-4 border-[#1E293B] mb-6 shadow-[4px_4px_0px_0px_#1E293B] bg-secondary-container overflow-hidden">
+<img alt="Main student profile photo" class="w-full h-full object-cover" data-alt="Candid high-resolution portrait of a young male student wearing a cool denim jacket in front of a colorful mural" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO7PqIhb9ha4WymV7Kj09tV2kDOa8rEnM03iabgry1_KoUDcrQ9_kvbdUWbw38ROuvGvoiXZrFiA4Wbhan5L9zAsZzqSKG6fKtGkzehKRM839D9pKrSc2woopVmMIDmQZi4FR3WPoyENulOnA7ThU65MzSccBntgRMw_4za6nkSqU32Y57CYU7QrCqN4n5BCLyDHLRVTNzrsGCxSCuzs0-xUNwpBqBtQv_-s1NZufwUDOQvZ8lnMe-brfF9G5hz1od4GRPq5z2gq4"/>
+</div>
+<h1 class="text-4xl font-black font-headline text-[#1E293B] mb-1">Leo Rivers</h1>
+<p class="text-xl font-bold text-primary font-headline uppercase tracking-wide">Junior • Class of 2025</p>
+<div class="mt-8 flex flex-wrap justify-center gap-3">
+<span class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">GPA 3.9</span>
+<span class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">Debate Team</span>
+<span class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">Tech Lead</span>
+</div>
+</div>
+</div>
+<!-- Decorative Primitive behind sticker -->
+<div class="absolute -bottom-4 -right-4 w-full h-full bg-[#F472B6] rounded-2xl -z-10 opacity-20 rotate-2"></div>
+</div>
+<div class="md:col-span-7 pt-4">
+<div class="mb-6">
+<h2 class="text-5xl font-black font-headline text-[#1E293B] tracking-tighter leading-none mb-4">Keep it loud,<br/>keep it <span class="text-secondary italic">proud.</span></h2>
+<p class="text-xl text-[#1E293B] font-medium max-w-md">Building the future of the Coding Club and breaking records on the track team. Always up for a new challenge!</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-[#8B5CF6] text-white border-2 border-[#1E293B] px-8 py-4 rounded-lg font-black font-headline shadow-[4px_4px_0px_0px_#1E293B] hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all">
+                            Edit Profile
+                        </button>
+<button class="bg-white text-[#1E293B] border-2 border-[#1E293B] px-8 py-4 rounded-lg font-black font-headline shadow-[4px_4px_0px_0px_#1E293B] hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all">
+                            View Schedule
+                        </button>
+</div>
+</div>
+</section>
+<!-- Achievements Section (Geometric Badges) -->
+<section class="mb-20">
+<div class="flex items-end gap-4 mb-8">
+<h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">Achievements</h3>
+<div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+<!-- Badge 1: Circle -->
+<div class="flex flex-col items-center group">
+<div class="w-32 h-32 rounded-full border-4 border-[#1E293B] bg-[#FBBF24] flex items-center justify-center relative overflow-hidden shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer">
+<div class="absolute inset-0 dotted-pattern opacity-20"></div>
+<span class="material-symbols-outlined text-5xl text-[#1E293B]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<p class="mt-4 font-black font-headline text-[#1E293B] text-center">Top Coder</p>
+</div>
+<!-- Badge 2: Triangle (Mocked with clip-path) -->
+<div class="flex flex-col items-center group">
+<div class="w-32 h-32 border-4 border-[#1E293B] bg-[#34D399] flex items-center justify-center relative shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer" style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#1E293B_2px,_transparent_0)] bg-[length:12px_12px] opacity-10"></div>
+<span class="material-symbols-outlined text-4xl text-[#1E293B] mt-8" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<p class="mt-4 font-black font-headline text-[#1E293B] text-center">Sprint King</p>
+</div>
+<!-- Badge 3: Rhombus -->
+<div class="flex flex-col items-center group">
+<div class="w-32 h-32 border-4 border-[#1E293B] bg-[#8B5CF6] flex items-center justify-center relative shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer rotate-45">
+<div class="absolute inset-0 bg-white/10 -rotate-45"></div>
+<span class="material-symbols-outlined text-5xl text-white -rotate-45" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<p class="mt-4 font-black font-headline text-[#1E293B] text-center">Book Worm</p>
+</div>
+<!-- Badge 4: Polka Circle -->
+<div class="flex flex-col items-center group">
+<div class="w-32 h-32 rounded-full border-4 border-[#1E293B] bg-[#F472B6] flex items-center justify-center relative overflow-hidden shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#fff_3px,_transparent_0)] bg-[length:16px_16px] opacity-30"></div>
+<span class="material-symbols-outlined text-5xl text-[#1E293B]" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<p class="mt-4 font-black font-headline text-[#1E293B] text-center">Social Star</p>
+</div>
+<!-- Badge 5: Starburst Style -->
+<div class="flex flex-col items-center group">
+<div class="w-32 h-32 border-4 border-[#1E293B] bg-white flex items-center justify-center relative shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer rounded-xl">
+<div class="absolute inset-0 bg-[#34D399] opacity-10"></div>
+<span class="material-symbols-outlined text-5xl text-[#34D399]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<p class="mt-4 font-black font-headline text-[#1E293B] text-center">Champion</p>
+</div>
+</div>
+</section>
+<!-- My Clubs Section (Bento Grid) -->
+<section class="mb-20">
+<div class="flex items-end gap-4 mb-8">
+<h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">My Clubs</h3>
+<div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Club Card 1 -->
+<div class="bg-white border-2 border-[#1E293B] rounded-xl overflow-hidden shadow-[4px_4px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform group">
+<div class="h-32 bg-[#8B5CF6] relative overflow-hidden">
+<img alt="Coding club visual" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform" data-alt="Abstract neon-lit lines of code glowing on a dark terminal screen in a futuristic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB73NfUEUZLFE9UjJOhi-DBkR6t25-ldxdGYpI6FCLMfXAhQqsS5H_IUb0ydTB4DfQKsGX2_5E_cRhSTafD1Fi4WP7ItlUNJCJWtzUtypZPBgtwS8G1ZNaQoZYAWlOQfsJYVFqzJYD-D--sttfd-2sivCQroCNWfkQWyFHx3JjhxCfCV8bnxhHXJdYWKOP45vyKPof6wpbPLNqiPdFacEsldWxiAbhkFufQhTGOLeyBW4X1N85lz2BplwJLuR33QdPtyzfn27Q5qew"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1E293B] to-transparent"></div>
+<span class="absolute bottom-3 left-4 text-white font-black font-headline text-lg">Coding Club</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-[#AE8DFF] text-white px-2 py-0.5 rounded text-xs font-bold uppercase">President</span>
+<span class="text-xs font-bold text-on-surface-variant">42 Members</span>
+</div>
+<p class="text-sm font-medium text-on-background mb-4">Building the next generation of mobile apps and solving algorithms.</p>
+<button class="w-full py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-colors">Manage Club</button>
+</div>
+</div>
+<!-- Club Card 2 -->
+<div class="bg-white border-2 border-[#1E293B] rounded-xl overflow-hidden shadow-[4px_4px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform group">
+<div class="h-32 bg-[#F472B6] relative overflow-hidden">
+<img alt="Debate club visual" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform" data-alt="Close up of a wooden gavel resting on a table with blurred books in the background, elegant academic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd9qEMQ1r16AAWdjU8maDbCAKQf3FedTWLRhTGSUBBbzSzRk3HRrCYXDGg7FmXOAkE6vB2bxBig06VYW_ohKouOYdkl-JeZEIfWR43E4k8m18vWdu7xHOaaKuiJ9QCx1Rlwk0oBoGDW3v_sUSMBf4Lxo_BVG4tDdb4eWbucBGI-eUy9UHzh24CIVqhSnM1i8LarrcPwmm3-rQCH_9eV9qPWAvhgbmhFwoMAUdTC6bkrt0pHT6Xtcqe-LRBvAkKmnciLIN-RBB-_1Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1E293B] to-transparent"></div>
+<span class="absolute bottom-3 left-4 text-white font-black font-headline text-lg">Debate Team</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-[#F472B6] text-white px-2 py-0.5 rounded text-xs font-bold uppercase">Member</span>
+<span class="text-xs font-bold text-on-surface-variant">28 Members</span>
+</div>
+<p class="text-sm font-medium text-on-background mb-4">Mastering the art of persuasion and competing in regional tournaments.</p>
+<button class="w-full py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-lg font-bold text-sm hover:bg-secondary hover:text-white transition-colors">Go to Board</button>
+</div>
+</div>
+<!-- Club Card 3 -->
+<div class="bg-white border-2 border-[#1E293B] rounded-xl overflow-hidden shadow-[4px_4px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform group">
+<div class="h-32 bg-[#FBBF24] relative overflow-hidden">
+<img alt="Athletics visual" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform" data-alt="Dynamic shot of red athletic track lanes in bright morning sunlight with clean white paint markers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsxcpVfzrNEDj6oBVc8SpVh6NcTgG3GQ2XsogeUQcCNnY4jhoH8MtyJ0AmSzaNBlsG7jrOaBwPUeOwdzhCS34gvBbPV48NO435ctKgrj_EjjcsgejYXIZGyyP0s1bEX58VgsOXaqStneZx0QN6qEAm08dTOAXrjJARp9V7xIrNXEu-diqVeZKrFVP9-f8d2Mt5e-cmIMCQnzh62qw_7nEdmT3E8lQsxpRS_MZhvJTclDHKlgjeH3C6OZLdxIavqPlwKRh_cenJPYg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1E293B] to-transparent"></div>
+<span class="absolute bottom-3 left-4 text-white font-black font-headline text-lg">Varsity Track</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-3">
+<span class="bg-[#FBBF24] text-[#1E293B] px-2 py-0.5 rounded text-xs font-bold uppercase">Co-Captain</span>
+<span class="text-xs font-bold text-on-surface-variant">55 Members</span>
+</div>
+<p class="text-sm font-medium text-on-background mb-4">Speed, agility, and team spirit. Preparing for the state championships.</p>
+<button class="w-full py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-lg font-bold text-sm hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors">Team Stats</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity Feed Asymmetric Layout -->
+<section class="grid grid-cols-1 md:grid-cols-5 gap-12">
+<div class="md:col-span-3">
+<div class="flex items-end gap-4 mb-8">
+<h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">Recent Activity</h3>
+<div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+</div>
+<div class="space-y-6">
+<div class="flex gap-6 p-6 glass-panel border-2 border-[#1E293B] rounded-2xl shadow-[4px_4px_0px_0px_#1E293B] relative group">
+<div class="flex-shrink-0 w-12 h-12 bg-primary-container border-2 border-[#1E293B] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1E293B]">code</span>
+</div>
+<div>
+<h4 class="font-black font-headline text-lg">New Project in Coding Club</h4>
+<p class="text-on-surface-variant font-medium">Started the "SchoolPop App" project. High priority task assigned.</p>
+<span class="text-xs font-bold text-primary mt-2 block">2 hours ago</span>
+</div>
+</div>
+<div class="flex gap-6 p-6 glass-panel border-2 border-[#1E293B] rounded-2xl shadow-[4px_4px_0px_0px_#1E293B] relative group">
+<div class="flex-shrink-0 w-12 h-12 bg-secondary-container border-2 border-[#1E293B] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1E293B]">trophy</span>
+</div>
+<div>
+<h4 class="font-black font-headline text-lg">Earned "Sprint King" Badge</h4>
+<p class="text-on-surface-variant font-medium">Recorded a personal best of 10.8s in the 100m dash during practice.</p>
+<span class="text-xs font-bold text-secondary mt-2 block">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<div class="bg-[#1E293B] text-white p-8 rounded-3xl shadow-[8px_8px_0px_0px_#8B5CF6] transform rotate-1">
+<h3 class="text-2xl font-black font-headline mb-6 text-[#FBBF24]">Student Stats</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Semester Attendance</span>
+<span>98%</span>
+</div>
+<div class="h-3 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-[#34D399] w-[98%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Project Completion</span>
+<span>75%</span>
+</div>
+<div class="h-3 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-[#8B5CF6] w-[75%]"></div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10 text-center">
+<p class="text-sm font-medium opacity-70 mb-4">Total Points Earned</p>
+<span class="text-5xl font-black font-headline text-[#F472B6]">1,240</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- SideNavBar (Mobile Bottom) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#FFFDF5] border-t-2 border-[#1E293B] flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-[#1E293B]">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#1E293B]">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Clubs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#1E293B]">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold">Events</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#8B5CF6]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</div>
+</body></html>

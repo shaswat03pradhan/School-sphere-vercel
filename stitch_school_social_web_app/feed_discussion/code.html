@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SchoolPop | Feed &amp; Discussion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus_Jakarta_Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#fcc025",
+                      "background": "#f4f6ff",
+                      "primary-container": "#ae8dff",
+                      "on-primary": "#f8f0ff",
+                      "primary-dim": "#5e26c7",
+                      "primary": "#6a37d4",
+                      "on-background": "#242f41",
+                      "error-container": "#f74b6d",
+                      "on-tertiary-fixed": "#3d2b00",
+                      "on-primary-fixed-variant": "#370086",
+                      "on-surface-variant": "#515c70",
+                      "on-primary-fixed": "#000000",
+                      "surface-variant": "#cdddfe",
+                      "on-secondary": "#ffeff3",
+                      "on-error": "#ffefef",
+                      "outline-variant": "#a2adc4",
+                      "surface-container-low": "#ecf1ff",
+                      "primary-fixed-dim": "#a27cff",
+                      "surface-dim": "#c3d5f8",
+                      "inverse-surface": "#040e1f",
+                      "surface-container": "#dee8ff",
+                      "surface-container-high": "#d5e3ff",
+                      "on-error-container": "#510017",
+                      "tertiary-fixed": "#fcc025",
+                      "surface": "#f4f6ff",
+                      "inverse-primary": "#a078ff",
+                      "surface-bright": "#f4f6ff",
+                      "on-tertiary-fixed-variant": "#614700",
+                      "inverse-on-surface": "#929db4",
+                      "error": "#b41340",
+                      "error-dim": "#a70138",
+                      "secondary": "#a02d70",
+                      "secondary-dim": "#912063",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#ffc0db",
+                      "on-tertiary-container": "#563e00",
+                      "on-secondary-fixed-variant": "#922164",
+                      "surface-tint": "#6a37d4",
+                      "primary-fixed": "#ae8dff",
+                      "outline": "#6c778c",
+                      "secondary-fixed-dim": "#ffabd1",
+                      "on-primary-container": "#2b006e",
+                      "on-tertiary": "#fff1db",
+                      "tertiary": "#755600",
+                      "tertiary-dim": "#674b00",
+                      "on-secondary-fixed": "#690045",
+                      "secondary-fixed": "#ffc0db",
+                      "on-secondary-container": "#86155a",
+                      "on-surface": "#242f41",
+                      "tertiary-fixed-dim": "#edb210",
+                      "surface-container-highest": "#cdddfe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Outfit"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#1E293B 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: -16px -16px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-card {
+            background-color: white;
+            border: 2px solid #1E293B;
+            box-shadow: 6px 6px 0px 0px #1E293B;
+            transition: all 0.1s ease;
+        }
+        .neo-button-primary {
+            background-color: #8B5CF6;
+            color: white;
+            border: 2px solid #1E293B;
+            box-shadow: 4px 4px 0px 0px #1E293B;
+            transition: all 0.1s ease;
+        }
+        .neo-button-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #1E293B;
+        }
+        .neo-button-secondary {
+            background-color: #F472B6;
+            color: white;
+            border: 2px solid #1E293B;
+            box-shadow: 4px 4px 0px 0px #1E293B;
+        }
+        .neo-input:focus {
+            border-color: #F472B6;
+            box-shadow: 4px 4px 0px 0px #F472B6;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="font-body text-on-background min-h-screen">
+<!-- Top Navigation Anchor -->
+<header class="flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50 bg-[#FFFDF5] dark:bg-slate-900 border-b-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B]">
+<div class="text-2xl font-black italic tracking-tighter text-[#1E293B] dark:text-[#FFFDF5]">SchoolZine</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-headline font-bold tracking-tight text-xl text-[#8B5CF6] border-b-4 border-[#8B5CF6] pb-1" href="#">Feed</a>
+<a class="font-headline font-bold tracking-tight text-xl text-[#1E293B] dark:text-slate-400 opacity-70 hover:bg-[#8B5CF6] hover:text-white transition-all duration-100 px-2 py-1 rounded" href="#">Clubs</a>
+<a class="font-headline font-bold tracking-tight text-xl text-[#1E293B] dark:text-slate-400 opacity-70 hover:bg-[#8B5CF6] hover:text-white transition-all duration-100 px-2 py-1 rounded" href="#">Events</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#1E293B] active:translate-x-[2px] active:translate-y-[2px]">notifications</button>
+<button class="material-symbols-outlined text-[#1E293B] active:translate-x-[2px] active:translate-y-[2px]">account_circle</button>
+</div>
+</header>
+<div class="flex">
+<!-- Side Navigation Bar -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 pt-24 bg-[#ECF1FF] dark:bg-slate-800 border-r-2 border-[#1E293B] w-64 z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Alex Rivers" class="w-12 h-12 rounded-full border-2 border-[#1E293B]" data-alt="Close-up portrait of a cheerful college student with messy hair wearing a denim jacket against a bright studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARG9C4Z9WaZ_5XaJsNAJ16YXoVpoVZRK-T51upn93tXmy4tJGAM4__DT4Vkyygpf-ZHtg5bNJ-HoiRBNRMdwV1mWhQvZx3luiQnK4timk9t6rm9W0N08lDQlhuPcXOai9D94wzgPJrY_SiOV5XetsE_VV75Ab9TIoLqtYZ-qPoc-xP8mvau9Oalf8Oy6AvrQdsFZYubsWj-xee4LeUQPl6hD_xlxn0aGp23Wil9JfWKavv7YImjswG24gK15Ukux8RH_t14tKfisM"/>
+<div>
+<p class="font-headline font-black text-[#1E293B] text-lg">Alex Rivers</p>
+<p class="text-xs font-semibold text-[#1E293B] opacity-60">Senior Grade</p>
+</div>
+</div>
+<button class="w-full neo-button-primary rounded-lg py-3 font-bold mt-4">New Discussion</button>
+</div>
+<nav class="flex-1 space-y-2 px-2">
+<a class="flex items-center gap-3 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B] rounded-lg mx-2 px-4 py-3 font-semibold scale-95 duration-75" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home Feed</span>
+</a>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-slate-300 px-4 py-3 opacity-80 hover:bg-[#F472B6] hover:text-white transition-colors font-semibold" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Study Groups</span>
+</a>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-slate-300 px-4 py-3 opacity-80 hover:bg-[#F472B6] hover:text-white transition-colors font-semibold" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>Campus Map</span>
+</a>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-slate-300 px-4 py-3 opacity-80 hover:bg-[#F472B6] hover:text-white transition-colors font-semibold" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Leaderboard</span>
+</a>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-slate-300 px-4 py-3 opacity-80 hover:bg-[#F472B6] hover:text-white transition-colors font-semibold" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 lg:ml-64 px-4 py-8 max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
+<!-- Central Feed -->
+<section class="flex-1 space-y-8">
+<!-- Post Something Card -->
+<div class="neo-card p-6 rounded-xl">
+<h2 class="font-headline text-2xl font-bold mb-4">Post Something</h2>
+<textarea class="w-full p-4 border-2 border-[#1E293B] rounded-lg font-body focus:ring-0 focus:border-[#8B5CF6] mb-4 bg-surface-container-lowest" placeholder="Ask a question or share an update..." rows="3"></textarea>
+<div class="flex flex-wrap justify-between items-center gap-4">
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border-2 border-[#1E293B] rounded-full font-bold text-sm hover:bg-[#ECF1FF] transition-colors">
+<span class="material-symbols-outlined text-sm">image</span>
+                                Upload Image
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 border-2 border-[#1E293B] rounded-full font-bold text-sm hover:bg-[#ECF1FF] transition-colors">
+<span class="material-symbols-outlined text-sm">poll</span>
+                                Add Poll
+                            </button>
+</div>
+<button class="neo-button-primary px-8 py-2 rounded-full font-bold">Post</button>
+</div>
+</div>
+<!-- Post 1: Question -->
+<div class="neo-card p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-12 h-12 bg-[#FBBF24]/20 rounded-bl-full border-l-2 border-b-2 border-[#1E293B]/10"></div>
+<div class="flex items-center gap-3 mb-4">
+<img alt="Sarah Chen" class="w-10 h-10 rounded-full border-2 border-[#1E293B]" data-alt="Close-up of a smiling young Asian woman with glasses and professional attire in a modern, brightly lit office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVozum1jn5T8ecauM8qb2GS2QLU07OEmE0jIvEaJTAGlMOp8MzQXQJrc5cExIdI4VnwTQO0V-Ow3762QBF8OAf5kBOLbUL5fvMtZYHe4enTp-c42SApyfrKZz5ZkjgGH-2ogaKTLp-8t0rnS3FlRVlnZK621LyF-90AeAsP-5ugX7MV0lRN8sgySkm5LVtoGXRkhywul_TTICjoxuj6fKPhAQukxalKZNv3_OCOnW5lyGlO020cSeVIF_7GKPxZEy-61lEDiRmWTA"/>
+<div>
+<p class="font-bold text-[#1E293B]">Sarah Chen</p>
+<p class="text-xs text-[#1E293B] opacity-60">2 hours ago</p>
+</div>
+<span class="ml-auto px-3 py-1 bg-[#34D399] border-2 border-[#1E293B] rounded-md text-[10px] font-black uppercase tracking-widest shadow-[2px_2px_0px_0px_#1E293B]">Question</span>
+</div>
+<h3 class="font-headline text-2xl font-extrabold text-[#1E293B] mb-4 leading-tight">Has anyone started the Math Olympiad prep?</h3>
+<div class="flex items-center gap-6 text-[#1E293B] mb-6">
+<button class="flex items-center gap-1 font-bold group">
+<span class="material-symbols-outlined text-xl group-hover:text-red-500 transition-colors" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                            12
+                        </button>
+<button class="flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xl">comment</span>
+                            3
+                        </button>
+<button class="flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+<!-- Comment Section -->
+<div class="border-t-2 border-[#1E293B]/10 pt-6 space-y-4">
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full border-2 border-[#1E293B] bg-[#ECF1FF] flex items-center justify-center font-bold text-xs">JR</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex-1 border-2 border-transparent">
+<p class="text-xs font-bold mb-1">Jason Rivers</p>
+<p class="text-sm">I've got the syllabus! We should form a study group next Wednesday.</p>
+</div>
+</div>
+<div class="relative mt-4">
+<input class="neo-input w-full p-4 border-2 border-[#1E293B] rounded-xl font-body transition-all bg-white" placeholder="Add a comment..." type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-[#F472B6] font-black">SEND</button>
+</div>
+</div>
+</div>
+<!-- Post 2: Image Post -->
+<div class="neo-card overflow-hidden rounded-xl">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Alex Pop" class="w-10 h-10 rounded-full border-2 border-[#1E293B]" data-alt="Portrait of a young man with curly hair and a friendly expression, wearing a simple white t-shirt against a teal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4i3Myo6MbmuXewVbx385A5O_ofKM_hLITOD7Kd_TCi3mf9IQIBdSgkbk8j56ByM-PqlSPSBnNJe1Kgk3AUqma_b2RSZXqle4q7Mx68qZkO9XZyGEztW-H8tcdfWm0Cn4xzDirNtQWUAdFbr4W0JUJUxkJHyL5KEi0BfU1LmvdcicC4xSqJ0qv7t_7WZUsVsSzNEw2_glPw9J2y6ZGc4GK8Ik-Z0Ut_sgFItTTi-AVb5_A4M_H_3w6cNXhnyfrmrks7jTNg69249I"/>
+<div>
+<p class="font-bold text-[#1E293B]">Alex Pop</p>
+<p class="text-xs text-[#1E293B] opacity-60">5 hours ago</p>
+</div>
+</div>
+<p class="font-body text-lg mb-4">Finally got the robot arm to pick up a coffee cup! <span class="text-[#8B5CF6] font-bold">#Robotics</span></p>
+</div>
+<div class="px-6 pb-6">
+<div class="rounded-xl border-2 border-[#1E293B] overflow-hidden shadow-[4px_4px_0px_0px_#1E293B]">
+<img alt="Robotics Lab" class="w-full h-64 object-cover" data-alt="Detailed view of a robotic arm in a brightly lit engineering lab, precisely gripping a ceramic mug on a workbench with technical schematics in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL3tieJRzZwFh0CKp6nkO6TJmIjpnp-wpTiPIlpenci0r44d2HCAxfCPhaadxZc8DgGwYkV0gYYQq-xqRtj8zoxXGAv02wDaGNfDwLwDCHhMg8ymc4XqSm1jRCHxmM5zBfxKOoHcMByh-q49YR61taF-WJ3m_7l7VZ8lGtfXNmcfpnGrfG7IBvu8_CsrvNYj2M8FNF6_knnVemOrFBYrkRng3kgFeu8ExfMALu4aIvsuFuaNJTwmRETzCXll77xQfofaLAsvRoceQ"/>
+</div>
+</div>
+<div class="px-6 pb-6 flex items-center gap-6 text-[#1E293B]">
+<button class="flex items-center gap-1 font-bold group">
+<span class="material-symbols-outlined text-xl group-hover:text-red-500 transition-colors" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                            45
+                        </button>
+<button class="flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xl">comment</span>
+                            8
+                        </button>
+<button class="flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Sidebar -->
+<aside class="w-full md:w-80 space-y-8">
+<!-- Trending Questions -->
+<div class="neo-card p-6 rounded-xl">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-[#FBBF24]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h2 class="font-headline text-xl font-black uppercase tracking-tight">Trending</h2>
+</div>
+<ul class="space-y-6">
+<li class="group cursor-pointer">
+<p class="text-xs font-black text-[#F472B6] mb-1">#EXAMS</p>
+<h4 class="font-bold leading-tight group-hover:underline">Best spots for quiet study in the South Wing?</h4>
+<p class="text-xs text-[#1E293B] opacity-60 mt-1">24 active participants</p>
+</li>
+<li class="group cursor-pointer">
+<p class="text-xs font-black text-[#34D399] mb-1">#CAFETERIA</p>
+<h4 class="font-bold leading-tight group-hover:underline">Wait, is it Taco Tuesday or Pasta Monday?</h4>
+<p class="text-xs text-[#1E293B] opacity-60 mt-1">112 active participants</p>
+</li>
+<li class="group cursor-pointer">
+<p class="text-xs font-black text-[#8B5CF6] mb-1">#SPORTS</p>
+<h4 class="font-bold leading-tight group-hover:underline">Basketball tryouts schedule update</h4>
+<p class="text-xs text-[#1E293B] opacity-60 mt-1">56 active participants</p>
+</li>
+</ul>
+</div>
+<!-- Popular Clubs -->
+<div class="neo-card p-6 rounded-xl">
+<h2 class="font-headline text-xl font-black uppercase tracking-tight mb-6">Popular Clubs</h2>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border-2 border-transparent hover:border-[#1E293B] transition-all cursor-pointer">
+<div class="w-10 h-10 bg-[#8B5CF6] rounded-md flex items-center justify-center text-white border-2 border-[#1E293B]">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="font-bold leading-none">Code &amp; Coffee</p>
+<p class="text-[10px] font-semibold opacity-60">240 members</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border-2 border-transparent hover:border-[#1E293B] transition-all cursor-pointer">
+<div class="w-10 h-10 bg-[#F472B6] rounded-md flex items-center justify-center text-white border-2 border-[#1E293B]">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="font-bold leading-none">Art Collective</p>
+<p class="text-[10px] font-semibold opacity-60">185 members</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg border-2 border-transparent hover:border-[#1E293B] transition-all cursor-pointer">
+<div class="w-10 h-10 bg-[#FBBF24] rounded-md flex items-center justify-center text-white border-2 border-[#1E293B]">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div>
+<p class="font-bold leading-none">Future Biotech</p>
+<p class="text-[10px] font-semibold opacity-60">92 members</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#FFFDF5]/80 dark:bg-slate-900/80 backdrop-blur-md border-t-2 border-[#1E293B] shadow-[0px_-4px_0px_0px_#1E293B] rounded-t-2xl">
+<button class="flex flex-col items-center justify-center bg-[#34D399] text-[#1E293B] border-2 border-[#1E293B] rounded-xl px-3 py-1 shadow-[2px_2px_0px_0px_#1E293B] active:scale-90 transition-transform">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="text-[10px] font-bold font-['Plus_Jakarta_Sans']">Feed</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#1E293B] dark:text-slate-400 hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold font-['Plus_Jakarta_Sans']">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#1E293B] dark:text-slate-400 hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add_box</span>
+<span class="text-[10px] font-bold font-['Plus_Jakarta_Sans']">Create</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#1E293B] dark:text-slate-400 hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold font-['Plus_Jakarta_Sans']">Profile</span>
+</button>
+</footer>
+</body></html>

@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere | {{ profile_user.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-screen-xl mx-auto px-6 py-12 pb-20 md:pb-12 relative overflow-hidden">
+    <!-- Background Decorations -->
+    <div class="absolute -top-20 -right-20 w-96 h-96 bg-[#FBBF24] rounded-full opacity-20 -z-10 blur-3xl"></div>
+    <div class="absolute bottom-40 -left-20 w-80 h-80 bg-primary-container rounded-full opacity-20 -z-10 blur-3xl">
+    </div>
+
+    <!-- Hero Sticker Section -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-16 items-start">
+        <div class="md:col-span-5 relative">
+            <!-- The "Sticker" Profile Card -->
+            <div
+                class="bg-white border-[3px] border-[#1E293B] rounded-2xl p-8 shadow-[8px_8px_0px_0px_#1E293B] transform -rotate-1 relative z-10">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-40 h-40 rounded-full border-4 border-[#1E293B] mb-6 shadow-[4px_4px_0px_0px_#1E293B] flex items-center justify-center font-bold text-white text-6xl"
+                        style="background: {{ profile_user.avatar_color }}">
+                        {{ profile_user.name[0] }}
+                    </div>
+                    <h1 class="text-4xl font-black font-headline text-[#1E293B] mb-1">{{ profile_user.name }}</h1>
+                    <p class="text-xl font-bold font-headline uppercase tracking-wide
+                        {% if profile_user.role == 'student' %}text-[#8B5CF6]{% else %}text-[#34D399]{% endif %}">
+                        {{ profile_user.role }}
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-3">
+                        {% if profile_user.role == 'student' %}
+                        <span
+                            class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">GPA
+                            {{ profile_user.gpa }}</span>
+                        {% else %}
+                        <span
+                            class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">Tenure:
+                            {{ profile_user.tenure }}</span>
+                        {% endif %}
+                        <span
+                            class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">{{
+                            post_count }} Posts</span>
+                        <span
+                            class="px-4 py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-full font-bold text-sm">{{
+                            club_count }} Clubs</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Primitive behind sticker -->
+            <div class="absolute -bottom-4 -right-4 w-full h-full rounded-2xl -z-10 opacity-20 rotate-2"
+                style="background: {{ profile_user.avatar_color }}"></div>
+        </div>
+
+        <div class="md:col-span-7 pt-4">
+            <div class="mb-6">
+                <h2 class="text-5xl font-black font-headline text-[#1E293B] tracking-tighter leading-none mb-4">Keep it
+                    loud,<br />keep it <span class="italic" style="color: {{ profile_user.avatar_color }}">proud.</span>
+                </h2>
+                <p class="text-xl text-[#1E293B] font-medium max-w-md">
+                    {% if profile_user.role == 'student' %}
+                    Aspiring leader building the future of our clubs and breaking records. Always up for a new
+                    challenge!
+                    {% else %}
+                    Dedicated educator shaping the next generation. Inspiring students to reach their full potential!
+                    {% endif %}
+                </p>
+            </div>
+            {% if current_user.id == profile_user.id %}
+            <div class="flex gap-4">
+                <button onclick="document.getElementById('edit-profile-modal').classList.remove('hidden')"
+                    class="bg-[#8B5CF6] text-white border-2 border-[#1E293B] px-8 py-4 rounded-lg font-black font-headline shadow-[4px_4px_0px_0px_#1E293B] hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all">
+                    Edit Profile
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="mb-20">
+        <div class="flex items-end gap-4 mb-8">
+            <h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">Achievements</h3>
+            <div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+        </div>
+        <div class="flex flex-wrap gap-12">
+            {% for badge in profile_user.badges %}
+            <div class="flex flex-col items-center group">
+                <div class="w-32 h-32 border-4 border-[#1E293B] flex items-center justify-center relative shadow-[6px_6px_0px_0px_#1E293B] group-hover:scale-110 transition-transform cursor-pointer {{ badge.bg }}"
+                    {% if badge.name=='Sprint King' %} style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);" {% endif
+                    %}>
+
+                    <span
+                        class="material-symbols-outlined text-5xl {% if badge.name == 'Sprint King' %}mt-8 text-[#1E293B]{% elif badge.name == 'Book Worm' %}-rotate-45 text-white{% else %}text-[#1E293B]{% endif %}"
+                        style="font-variation-settings: 'FILL' 1;">{{ badge.icon }}</span>
+                </div>
+                <p class="mt-4 font-black font-headline text-[#1E293B] text-center">{{ badge.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Asymmetric Layout: Recent Activity & Stats -->
+    <section class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-20">
+        <!-- Recent Activity -->
+        <div class="md:col-span-3">
+            <div class="flex items-end gap-4 mb-8">
+                <h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">Recent Activity</h3>
+                <div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+            </div>
+            <div class="space-y-6">
+                {% if activities %}
+                {% for activity in activities %}
+                <div
+                    class="flex gap-6 p-6 bg-white border-2 border-[#1E293B] rounded-2xl shadow-[4px_4px_0px_0px_#1E293B] relative group">
+                    <div
+                        class="flex-shrink-0 w-12 h-12 border-2 border-[#1E293B] rounded-full flex items-center justify-center
+                            {% if activity.type == 'post' %}bg-primary-container{% else %}bg-secondary-container{% endif %}">
+                        <span class="material-symbols-outlined text-[#1E293B]">{% if activity.type == 'post' %}forum{%
+                            else %}comment{% endif %}</span>
+                    </div>
+                    <div>
+                        <h4 class="font-black font-headline text-lg">
+                            Made a {{ activity.type }}
+                            {% if activity.club_id %} in a Club{% endif %}
+                        </h4>
+                        <p class="text-on-surface-variant font-medium line-clamp-2">"{{ activity.content }}"</p>
+                        <span class="text-xs font-bold text-[#8B5CF6] mt-2 block">{{ activity.created_at[:10] }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center p-8 border-2 border-dashed border-outline-variant rounded-2xl">
+                    <p class="font-bold text-on-surface-variant">No recent activity yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- User Stats -->
+        <div class="md:col-span-2">
+            <div class="bg-[#1E293B] text-white p-8 rounded-3xl shadow-[8px_8px_0px_0px_#8B5CF6] transform rotate-1">
+                <h3 class="text-2xl font-black font-headline mb-6 text-[#FBBF24]">
+                    {% if profile_user.role == 'student' %}Student{% else %}Teacher{% endif %} Stats
+                </h3>
+                <div class="space-y-6">
+                    {% if profile_user.role == 'student' %}
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span>Semester Attendance</span>
+                            <span>{{ profile_user.attendance }}%</span>
+                        </div>
+                        <div class="h-3 bg-white/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#34D399]" style="width: {{ profile_user.attendance }}%"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span>Activity Level (Posts)</span>
+                            <span>{{ (post_count * 10) if post_count < 10 else 100 }}%</span>
+                        </div>
+                        <div class="h-3 bg-white/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#8B5CF6]"
+                                style="width: {{ (post_count * 10) if post_count < 10 else 100 }}%"></div>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-white/10 text-center">
+                        <p class="text-sm font-medium opacity-70 mb-4">Total Points Earned</p>
+                        <span class="text-5xl font-black font-headline text-[#F472B6]">{{
+                            "{:,}".format(profile_user.points) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Clubs -->
+    {% if clubs %}
+    <section class="mb-20">
+        <div class="flex items-end gap-4 mb-8">
+            <h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">My Clubs</h3>
+            <div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for club in clubs %}
+            <a href="/clubs/{{ club.id }}"
+                class="bg-white border-2 border-[#1E293B] rounded-xl overflow-hidden shadow-[4px_4px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform group block">
+                <div class="h-32 relative overflow-hidden flex items-center justify-center border-b-2 border-[#1E293B]"
+                    style="background: {{ club.color }}20;">
+                    <span class="material-symbols-outlined text-6xl group-hover:scale-110 transition-transform"
+                        style="color: {{ club.color }};">{{ club.icon }}</span>
+                    <span class="absolute bottom-2 left-3 font-black font-headline text-lg"
+                        style="color: {{ club.color }}">{{ club.name }}</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <span
+                            class="px-2 py-0.5 rounded text-xs font-bold uppercase border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B]"
+                            style="background: {{ club.color }}; color: white">
+                            {{ club.member_role }}
+                        </span>
+                        <span class="text-xs font-bold text-on-surface-variant">{{ club.member_count }} Members</span>
+                    </div>
+                    <p class="text-sm font-medium text-on-background mb-4 line-clamp-2">{{ club.description }}</p>
+                    <div
+                        class="w-full text-center py-2 bg-surface-container-low border-2 border-[#1E293B] rounded-lg font-bold text-sm group-hover:bg-[#1E293B] group-hover:text-white transition-colors">
+                        View Club
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- User's Posts Feed -->
+    <section>
+        <div class="flex items-end gap-4 mb-8">
+            <h3 class="text-3xl font-black font-headline text-[#1E293B] uppercase">Posts</h3>
+            <div class="h-1 flex-grow bg-[#1E293B] mb-2 opacity-10"></div>
+        </div>
+        <div class="max-w-3xl space-y-6">
+            {% for item in posts %}
+            <div class="bg-white border-2 border-[#1E293B] p-6 rounded-xl relative shadow-[4px_4px_0px_0px_#1E293B]">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full border-2 border-[#1E293B] flex items-center justify-center font-bold text-white text-sm"
+                        style="background: {{ item.post.avatar_color }}">
+                        {{ item.post.author_name[0] }}
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-[#1E293B]">{{ item.post.author_name }}</p>
+                        <p class="text-xs text-[#1E293B] opacity-60">{{ item.post.created_at[:10] }}</p>
+                    </div>
+                    {% if current_user.role == 'teacher' or current_user.id == item.post.user_id %}
+                    <button onclick="deletePost({{ item.post.id }})"
+                        class="text-[#1E293B] hover:text-error transition-colors p-1" title="Delete post">
+                        <span class="material-symbols-outlined text-lg">delete</span>
+                    </button>
+                    {% endif %}
+                </div>
+
+                <p class="font-body text-lg mb-4">{{ item.post.content }}</p>
+
+                {% if item.post.image_url %}
+                <div class="mb-4 rounded-xl border-2 border-[#1E293B] overflow-hidden">
+                    <img src="{{ item.post.image_url }}" alt="Post image" class="w-full h-auto object-cover max-h-96">
+                </div>
+                {% endif %}
+
+                <div class="flex items-center gap-6 text-[#1E293B]">
+                    <button onclick="toggleLike({{ item.post.id }})" class="flex items-center gap-1 font-bold group"
+                        id="like-btn-{{ item.post.id }}">
+                        <span class="material-symbols-outlined text-xl group-hover:text-red-500 transition-colors"
+                            style="font-variation-settings: 'FILL' {{ 1 if item.post.user_liked else 0 }}; {% if item.post.user_liked %}color: #F472B6;{% endif %}">favorite</span>
+                        <span id="like-count-{{ item.post.id }}">{{ item.post.like_count }}</span>
+                    </button>
+                    <span class="flex items-center gap-1 font-bold">
+                        <span class="material-symbols-outlined text-xl">comment</span>
+                        {{ item.post.comment_count }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not posts %}
+            <div class="text-center p-8 bg-white border-2 border-[#1E293B] rounded-2xl">
+                <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">forum</span>
+                <p class="font-bold text-on-surface-variant">No posts to show.</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="fixed inset-0 bg-[#1E293B]/80 z-50 hidden flex-col items-center justify-center backdrop-blur-sm px-4">
+        <div class="bg-white border-4 border-[#1E293B] rounded-2xl p-8 max-w-lg w-full shadow-[8px_8px_0px_0px_#1E293B]">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-black font-headline text-[#1E293B]">Edit Profile</h3>
+                <button onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="text-outline hover:text-error transition-colors">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-bold text-[#1E293B] mb-2">Display Name</label>
+                    <input type="text" id="edit-name" value="{{ profile_user.name }}" class="neo-input w-full p-4 border-2 border-[#1E293B] rounded-xl font-bold bg-white" />
+                </div>
+                <div>
+                    <label class="block font-bold text-[#1E293B] mb-2">Avatar Color</label>
+                    <div class="flex flex-wrap gap-2" id="avatar-color-picker">
+                        {% set colors = ['#8B5CF6', '#F472B6', '#34D399', '#FBBF24', '#EF4444', '#3B82F6', '#EC4899'] %}
+                        {% for color in colors %}
+                        <button onclick="selectAvatarColor('{{ color }}')" class="w-10 h-10 rounded-full border-2 border-[#1E293B] cursor-pointer color-option {% if profile_user.avatar_color == color %}ring-4 ring-offset-2 ring-[#1E293B]{% endif %}" style="background: {{ color }}" data-color="{{ color }}"></button>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="edit-avatar-color" value="{{ profile_user.avatar_color }}">
+                </div>
+                <div class="pt-4 flex justify-end gap-3">
+                    <button onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="px-6 py-3 font-bold border-2 border-[#1E293B] rounded-lg hover:bg-surface-container-low transition-colors">Cancel</button>
+                    <button onclick="saveProfile()" class="px-6 py-3 bg-[#8B5CF6] text-white font-bold border-2 border-[#1E293B] rounded-lg candy-button shadow-[2px_2px_0px_0px_#1E293B]">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

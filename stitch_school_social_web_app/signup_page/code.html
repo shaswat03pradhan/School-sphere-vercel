@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join SchoolPop | The Boldest Student Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-fixed-dim": "#a27cff",
+                "on-error-container": "#510017",
+                "error-dim": "#a70138",
+                "on-tertiary-fixed": "#3d2b00",
+                "secondary-container": "#ffc0db",
+                "secondary-fixed-dim": "#ffabd1",
+                "error-container": "#f74b6d",
+                "tertiary-fixed-dim": "#edb210",
+                "secondary-dim": "#912063",
+                "on-primary-container": "#2b006e",
+                "inverse-on-surface": "#929db4",
+                "inverse-primary": "#a078ff",
+                "surface-bright": "#f4f6ff",
+                "tertiary-container": "#fcc025",
+                "background": "#f4f6ff",
+                "surface-container-high": "#d5e3ff",
+                "surface-container-highest": "#cdddfe",
+                "on-secondary-fixed-variant": "#922164",
+                "tertiary-fixed": "#fcc025",
+                "on-secondary-fixed": "#690045",
+                "surface-container-low": "#ecf1ff",
+                "on-primary-fixed-variant": "#370086",
+                "on-surface": "#242f41",
+                "secondary": "#a02d70",
+                "on-tertiary": "#fff1db",
+                "surface-tint": "#6a37d4",
+                "on-tertiary-container": "#563e00",
+                "secondary-fixed": "#ffc0db",
+                "primary-container": "#ae8dff",
+                "surface-container": "#dee8ff",
+                "on-error": "#ffefef",
+                "surface": "#f4f6ff",
+                "outline-variant": "#a2adc4",
+                "surface-dim": "#c3d5f8",
+                "primary-dim": "#5e26c7",
+                "primary-fixed": "#ae8dff",
+                "outline": "#6c778c",
+                "on-secondary-container": "#86155a",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#614700",
+                "on-primary-fixed": "#000000",
+                "tertiary": "#755600",
+                "surface-variant": "#cdddfe",
+                "error": "#b41340",
+                "inverse-surface": "#040e1f",
+                "primary": "#6a37d4",
+                "on-surface-variant": "#515c70",
+                "on-primary": "#f8f0ff",
+                "tertiary-dim": "#674b00",
+                "on-background": "#242f41",
+                "on-secondary": "#ffeff3"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "fontFamily": {
+                "headline": ["Outfit", "sans-serif"],
+                "body": ["Plus Jakarta Sans", "sans-serif"],
+                "label": ["Plus Jakarta Sans", "sans-serif"]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#1E293B 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .chunky-shadow-pink {
+            box-shadow: 8px 8px 0px 0px #F472B6;
+        }
+        .chunky-shadow-pink-small {
+            box-shadow: 4px 4px 0px 0px #F472B6;
+        }
+        .chunky-shadow-black {
+            box-shadow: 4px 4px 0px 0px #1E293B;
+        }
+        .candy-button-shadow {
+            box-shadow: 6px 6px 0px 0px #1E293B;
+        }
+        .candy-button-shadow:active {
+            transform: translate(3px, 3px);
+            box-shadow: 3px 3px 0px 0px #1E293B;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center relative overflow-hidden">
+<!-- Floating Geometric Accents -->
+<div class="absolute top-10 left-10 w-24 h-24 bg-primary-container opacity-40 rounded-full blur-sm -z-10"></div>
+<div class="absolute bottom-20 right-10 w-32 h-32 bg-tertiary-container opacity-40 -z-10 rotate-12 border-2 border-on-background"></div>
+<div class="absolute top-1/4 right-20 w-16 h-16 bg-secondary-container opacity-50 rounded-lg -z-10 -rotate-12 border-2 border-on-background"></div>
+<div class="absolute bottom-1/4 left-20 w-20 h-20 bg-primary opacity-30 rounded-full -z-10 border-2 border-on-background"></div>
+<!-- Header Navigation Shell -->
+<nav class="w-full bg-[#FFFDF5] dark:bg-slate-900 border-b-2 border-[#1E293B] sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<h1 class="text-3xl font-black tracking-tighter text-[#1E293B] dark:text-[#FFFDF5] font-headline">SchoolPop</h1>
+<div class="flex items-center gap-6">
+<a class="text-[#1E293B] dark:text-slate-300 font-medium hover:bg-[#FBBF24] hover:text-[#1E293B] transition-colors px-3 py-1 rounded-md" href="#">Help</a>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-lg font-bold border-2 border-[#1E293B] chunky-shadow-black active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">
+                    Login
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Signup Content -->
+<main class="flex-grow flex items-center justify-center p-6 w-full max-w-7xl">
+<div class="relative w-full max-w-md">
+<!-- Decorative "Sticker" elements overlapping the card -->
+<div class="absolute -top-6 -right-6 bg-tertiary-container text-on-tertiary-container font-headline font-extrabold text-xl p-4 border-2 border-on-background rounded-xl rotate-12 z-20 chunky-shadow-black">
+                FREE!
+            </div>
+<div class="absolute -bottom-8 -left-8 bg-secondary-container text-secondary font-headline font-extrabold p-3 border-2 border-on-background rounded-full -rotate-6 z-20 chunky-shadow-black">
+<span class="material-symbols-outlined align-middle">auto_awesome</span>
+</div>
+<!-- The Signup Card -->
+<div class="bg-white border-2 border-on-background rounded-2xl p-8 chunky-shadow-pink relative z-10">
+<div class="mb-8 text-center">
+<h2 class="text-4xl font-headline font-black tracking-tight text-on-background mb-2">Join the Club!</h2>
+<p class="text-on-surface-variant font-medium">Be the first to know what's popping.</p>
+</div>
+<form class="space-y-6">
+<!-- Name Input -->
+<div>
+<label class="block text-lg font-headline font-bold text-on-background mb-2">Name</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-lowest border-2 border-on-background rounded-xl focus:ring-0 focus:border-primary focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium" placeholder="Alex Pop" type="text"/>
+</div>
+</div>
+<!-- Email Input -->
+<div>
+<label class="block text-lg font-headline font-bold text-on-background mb-2">School Email</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-lowest border-2 border-on-background rounded-xl focus:ring-0 focus:border-primary focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium" placeholder="alex@university.edu" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div>
+<label class="block text-lg font-headline font-bold text-on-background mb-2">Password</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-lowest border-2 border-on-background rounded-xl focus:ring-0 focus:border-primary focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start gap-3">
+<input class="mt-1 rounded-sm border-2 border-on-background text-secondary focus:ring-0" type="checkbox"/>
+<label class="text-sm text-on-surface-variant leading-tight">
+                            I agree to the <a class="text-primary font-bold hover:underline" href="#">Terms</a> and <a class="text-primary font-bold hover:underline" href="#">Community Rules</a>.
+                        </label>
+</div>
+<!-- Candy Button -->
+<button class="w-full py-4 bg-primary text-on-primary font-headline font-black text-xl rounded-xl border-2 border-on-background candy-button-shadow transition-transform" type="submit">
+                        CREATE ACCOUNT
+                    </button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-on-surface-variant font-medium">
+                        Already in the loop? 
+                        <a class="text-secondary font-extrabold hover:underline ml-1" href="#">Login here</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full bg-[#FFFDF5] dark:bg-slate-950 border-t-2 border-[#1E293B] mt-12 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 w-full gap-4 max-w-7xl mx-auto">
+<span class="text-[#1E293B] dark:text-slate-400 text-sm font-body">© 2024 SchoolPop. Built for the bold.</span>
+<div class="flex gap-8">
+<a class="text-[#1E293B] dark:text-slate-400 text-sm hover:text-[#F472B6] transition-colors" href="#">Privacy</a>
+<a class="text-[#1E293B] dark:text-slate-400 text-sm hover:text-[#F472B6] transition-colors" href="#">Terms</a>
+<a class="text-[#1E293B] dark:text-slate-400 text-sm hover:text-[#F472B6] transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

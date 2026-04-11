@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Join SchoolSphere{% endblock %}
+
+{% block nav %}
+<nav class="w-full bg-[#FFFDF5] border-b-2 border-[#1E293B] sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+        <h1 class="text-3xl font-black tracking-tighter text-[#1E293B] font-headline">SchoolSphere</h1>
+        <div class="flex items-center gap-6">
+            <a class="bg-[#8B5CF6] text-white px-5 py-2 rounded-lg font-bold border-2 border-[#1E293B] neo-shadow-xs active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                href="/login">
+                Login
+            </a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div
+    class="flex-grow flex items-center justify-center p-6 w-full max-w-7xl mx-auto relative overflow-hidden min-h-[calc(100vh-80px)]">
+    <!-- Floating Geometric Accents -->
+    <div class="absolute top-10 left-10 w-24 h-24 bg-primary-container opacity-40 rounded-full blur-sm -z-10"></div>
+    <div
+        class="absolute bottom-20 right-10 w-32 h-32 bg-tertiary-container opacity-40 -z-10 rotate-12 border-2 border-[#1E293B]">
+    </div>
+    <div
+        class="absolute top-1/4 right-20 w-16 h-16 bg-secondary-container opacity-50 rounded-lg -z-10 -rotate-12 border-2 border-[#1E293B]">
+    </div>
+
+    <div class="relative w-full max-w-md">
+        <!-- Sticker elements -->
+        <div
+            class="absolute -top-6 -right-6 bg-tertiary-container text-[#1E293B] font-headline font-extrabold text-xl p-4 border-2 border-[#1E293B] rounded-xl rotate-12 z-20 neo-shadow-sm">
+            FREE!
+        </div>
+        <div
+            class="absolute -bottom-8 -left-8 bg-secondary-container text-secondary font-headline font-extrabold p-3 border-2 border-[#1E293B] rounded-full -rotate-6 z-20 neo-shadow-sm">
+            <span class="material-symbols-outlined align-middle">auto_awesome</span>
+        </div>
+
+        <!-- Signup Card -->
+        <div class="bg-white border-2 border-[#1E293B] rounded-2xl p-8 neo-shadow relative z-10">
+            <div class="mb-8 text-center">
+                <h2 class="text-4xl font-headline font-black tracking-tight text-[#1E293B] mb-2">Join the Sphere!</h2>
+                <p class="text-on-surface-variant font-medium">Connect, learn, and grow together.</p>
+            </div>
+
+            <form method="POST" action="/signup" class="space-y-5">
+                <!-- Name -->
+                <div>
+                    <label class="block text-lg font-headline font-bold text-[#1E293B] mb-2">Name</label>
+                    <input
+                        class="w-full px-4 py-3 bg-white border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium"
+                        name="name" placeholder="Your full name" type="text" required />
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-lg font-headline font-bold text-[#1E293B] mb-2">School Email</label>
+                    <input
+                        class="w-full px-4 py-3 bg-white border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium"
+                        name="email" placeholder="you@school.edu" type="email" required />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-lg font-headline font-bold text-[#1E293B] mb-2">Password</label>
+                    <input
+                        class="w-full px-4 py-3 bg-white border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] focus:shadow-[4px_4px_0px_0px_#6a37d4] outline-none transition-all placeholder:text-outline-variant font-medium"
+                        name="password" placeholder="••••••••" type="password" required />
+                </div>
+
+                <!-- Role Selector -->
+                <div>
+                    <label class="block text-lg font-headline font-bold text-[#1E293B] mb-3">I am a...</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="role" value="student" class="peer sr-only" checked />
+                            <div class="flex flex-col items-center gap-2 p-4 border-2 border-[#1E293B] rounded-xl transition-all
+                                        peer-checked:bg-[#8B5CF6] peer-checked:text-white peer-checked:shadow-[4px_4px_0px_0px_#1E293B]
+                                        hover:bg-surface-container-low">
+                                <span class="material-symbols-outlined text-3xl">school</span>
+                                <span class="font-bold font-headline">Student</span>
+                            </div>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="role" value="teacher" class="peer sr-only" />
+                            <div class="flex flex-col items-center gap-2 p-4 border-2 border-[#1E293B] rounded-xl transition-all
+                                        peer-checked:bg-[#34D399] peer-checked:text-[#1E293B] peer-checked:shadow-[4px_4px_0px_0px_#1E293B]
+                                        hover:bg-surface-container-low">
+                                <span class="material-symbols-outlined text-3xl">person</span>
+                                <span class="font-bold font-headline">Teacher</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    class="w-full py-4 bg-[#8B5CF6] text-white font-headline font-black text-xl rounded-xl border-2 border-[#1E293B] neo-shadow-sm candy-button transition-transform"
+                    type="submit">
+                    CREATE ACCOUNT
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-on-surface-variant font-medium">
+                    Already have an account?
+                    <a class="text-secondary font-extrabold hover:underline ml-1" href="/login">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

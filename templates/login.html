@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere - Welcome Back!{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+    <!-- Decorative Elements -->
+    <div class="absolute top-10 left-10 w-24 h-24 bg-tertiary-container rounded-full opacity-40 -z-10 animate-bounce">
+    </div>
+    <div class="absolute bottom-20 right-10 w-32 h-32 bg-secondary-container transform rotate-12 -z-10"></div>
+    <div class="absolute top-1/4 right-1/4 -z-10 opacity-30">
+        <svg fill="none" height="100" viewBox="0 0 100 100" width="100">
+            <path d="M10 50 Q 25 25, 40 50 T 70 50" fill="none" stroke="#F472B6" stroke-linecap="round"
+                stroke-width="8"></path>
+        </svg>
+    </div>
+    <div class="absolute bottom-1/4 left-1/4 -z-10 opacity-30">
+        <svg fill="none" height="80" viewBox="0 0 80 80" width="80">
+            <path d="M40 5 L75 70 L5 70 Z" fill="none" stroke="#8B5CF6" stroke-width="4"></path>
+        </svg>
+    </div>
+
+    <div class="w-full max-w-md z-10">
+        <!-- Brand Header -->
+        <header class="flex justify-center mb-8">
+            <div class="text-4xl font-black tracking-tighter text-[#1E293B] font-headline">
+                SchoolSphere
+            </div>
+        </header>
+
+        <!-- Login Card -->
+        <div class="bg-white border-2 border-[#1E293B] rounded-xl p-8 neo-shadow relative overflow-hidden">
+            <!-- Sticker Accent -->
+            <div
+                class="absolute -top-4 -right-4 bg-tertiary-container border-2 border-[#1E293B] px-4 py-1 rounded-lg transform rotate-12 font-bold text-[#1E293B] shadow-sm">
+                LEARN!
+            </div>
+
+            <div class="space-y-8">
+                <div class="text-center">
+                    <h1 class="text-4xl font-headline font-black text-[#1E293B] mb-2">Welcome Back!</h1>
+                    <p class="text-on-surface-variant font-medium">Ready for another great day of learning?</p>
+                </div>
+
+                <form method="POST" action="/login" class="space-y-6">
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label class="text-lg font-headline font-black text-[#1E293B] block" for="email">School
+                            Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-[#8B5CF6]">alternate_email</span>
+                            </div>
+                            <input
+                                class="w-full pl-12 pr-4 py-4 bg-white border-2 border-[#1E293B] rounded-lg focus:ring-0 focus:border-[#8B5CF6] focus:outline-none placeholder:text-outline-variant font-medium transition-all neo-shadow-xs focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none"
+                                id="email" name="email" placeholder="you@schoolsphere.edu" type="email" required />
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="space-y-2">
+                        <label class="text-lg font-headline font-black text-[#1E293B] block"
+                            for="password">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-[#8B5CF6]">lock</span>
+                            </div>
+                            <input
+                                class="w-full pl-12 pr-4 py-4 bg-white border-2 border-[#1E293B] rounded-lg focus:ring-0 focus:border-[#8B5CF6] focus:outline-none placeholder:text-outline-variant font-medium transition-all neo-shadow-xs focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none"
+                                id="password" name="password" placeholder="••••••••" type="password" required />
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button
+                        class="candy-button w-full py-5 bg-[#8B5CF6] text-white text-xl font-headline font-black rounded-lg border-2 border-[#1E293B] neo-shadow-sm transition-all transform hover:scale-[1.02] flex items-center justify-center gap-3"
+                        type="submit">
+                        Enter SchoolSphere
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                    </button>
+                </form>
+
+                <div class="relative flex items-center py-2">
+                    <div class="flex-grow border-t-2 border-[#1E293B] border-dashed"></div>
+                    <span class="flex-shrink mx-4 text-on-surface-variant font-bold text-sm">NEW HERE?</span>
+                    <div class="flex-grow border-t-2 border-[#1E293B] border-dashed"></div>
+                </div>
+
+                <p class="text-center font-bold text-[#1E293B]">
+                    <a class="text-secondary underline decoration-2 underline-offset-4 hover:text-[#8B5CF6] transition-colors"
+                        href="/signup">Create your account!</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center">
+            <p class="text-sm font-bold text-on-surface-variant">© 2024 SchoolSphere. A safe space for learning.</p>
+        </footer>
+    </div>
+
+    <!-- Vibe Overlays -->
+    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-[#8B5CF6] rounded-full opacity-10 blur-3xl -z-20"></div>
+    <div
+        class="absolute top-[10%] right-[15%] w-12 h-12 bg-[#FBBF24] rounded-lg transform -rotate-12 border-2 border-[#1E293B] shadow-sm -z-10">
+    </div>
+</div>
+{% endblock %}

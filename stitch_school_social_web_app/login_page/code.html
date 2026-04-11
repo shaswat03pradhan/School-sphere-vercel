@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SchoolPop - Welcome Back!</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#a27cff",
+                        "on-error-container": "#510017",
+                        "error-dim": "#a70138",
+                        "on-tertiary-fixed": "#3d2b00",
+                        "secondary-container": "#ffc0db",
+                        "secondary-fixed-dim": "#ffabd1",
+                        "error-container": "#f74b6d",
+                        "tertiary-fixed-dim": "#edb210",
+                        "secondary-dim": "#912063",
+                        "on-primary-container": "#2b006e",
+                        "inverse-on-surface": "#929db4",
+                        "inverse-primary": "#a078ff",
+                        "surface-bright": "#f4f6ff",
+                        "tertiary-container": "#fcc025",
+                        "background": "#f4f6ff",
+                        "surface-container-high": "#d5e3ff",
+                        "surface-container-highest": "#cdddfe",
+                        "on-secondary-fixed-variant": "#922164",
+                        "tertiary-fixed": "#fcc025",
+                        "on-secondary-fixed": "#690045",
+                        "surface-container-low": "#ecf1ff",
+                        "on-primary-fixed-variant": "#370086",
+                        "on-surface": "#242f41",
+                        "secondary": "#a02d70",
+                        "on-tertiary": "#fff1db",
+                        "surface-tint": "#6a37d4",
+                        "on-tertiary-container": "#563e00",
+                        "secondary-fixed": "#ffc0db",
+                        "primary-container": "#ae8dff",
+                        "surface-container": "#dee8ff",
+                        "on-error": "#ffefef",
+                        "surface": "#f4f6ff",
+                        "outline-variant": "#a2adc4",
+                        "surface-dim": "#c3d5f8",
+                        "primary-dim": "#5e26c7",
+                        "primary-fixed": "#ae8dff",
+                        "outline": "#6c778c",
+                        "on-secondary-container": "#86155a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#614700",
+                        "on-primary-fixed": "#000000",
+                        "tertiary": "#755600",
+                        "surface-variant": "#cdddfe",
+                        "error": "#b41340",
+                        "inverse-surface": "#040e1f",
+                        "primary": "#6a37d4",
+                        "on-surface-variant": "#515c70",
+                        "on-primary": "#f8f0ff",
+                        "tertiary-dim": "#674b00",
+                        "on-background": "#242f41",
+                        "on-secondary": "#ffeff3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#1E293B 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-attachment: fixed;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 8px 8px 0px 0px #1E293B;
+        }
+        .neo-shadow-sm {
+            box-shadow: 4px 4px 0px 0px #1E293B;
+        }
+        .candy-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #1E293B;
+        }
+        .outfit-eb {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .squiggle-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Decorative Elements (Neo-Memphis Vibes) -->
+<div class="absolute top-10 left-10 w-24 h-24 bg-tertiary-container rounded-full opacity-40 -z-10 animate-bounce"></div>
+<div class="absolute bottom-20 right-10 w-32 h-32 bg-secondary-container transform rotate-12 -z-10"></div>
+<div class="absolute top-1/4 right-1/4 -z-10 opacity-30">
+<svg fill="none" height="100" viewbox="0 0 100 100" width="100" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50 Q 25 25, 40 50 T 70 50" fill="none" stroke="#F472B6" stroke-linecap="round" stroke-width="8"></path>
+</svg>
+</div>
+<div class="absolute bottom-1/4 left-1/4 -z-10 opacity-30">
+<svg fill="none" height="80" viewbox="0 0 80 80" width="80" xmlns="http://www.w3.org/2000/svg">
+<path d="M40 5 L75 70 L5 70 Z" fill="none" stroke="#8B5CF6" stroke-width="4"></path>
+</svg>
+</div>
+<!-- Login Container -->
+<main class="w-full max-w-md z-10">
+<!-- Brand Anchor Header (Abstracted from TopAppBar rules) -->
+<header class="flex justify-center mb-8">
+<div class="text-4xl font-black tracking-tighter text-[#1E293B] outfit-eb">
+                SchoolPop
+            </div>
+</header>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest border-2 border-[#1E293B] rounded-xl p-8 neo-shadow relative overflow-hidden">
+<!-- Sticker Accent -->
+<div class="absolute -top-4 -right-4 bg-tertiary-container border-2 border-[#1E293B] px-4 py-1 rounded-lg transform rotate-12 font-bold text-[#1E293B] shadow-sm">
+                POP!
+            </div>
+<div class="space-y-8">
+<div class="text-center">
+<h1 class="text-4xl outfit-eb text-[#1E293B] mb-2">Welcome Back!</h1>
+<p class="text-on-surface-variant font-medium">Ready for another bold day of learning?</p>
+</div>
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="text-lg outfit-eb text-[#1E293B] block" for="email">School Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#8B5CF6]">alternate_email</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-white border-2 border-[#1E293B] rounded-lg focus:ring-0 focus:border-primary focus:outline-none placeholder:text-outline-variant font-medium transition-all neo-shadow-sm focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none" id="email" name="email" placeholder="you@schoolpop.edu" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-lg outfit-eb text-[#1E293B] block" for="password">Secret Code</label>
+<a class="text-sm font-bold text-primary hover:text-secondary transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[#8B5CF6]">lock</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-white border-2 border-[#1E293B] rounded-lg focus:ring-0 focus:border-primary focus:outline-none placeholder:text-outline-variant font-medium transition-all neo-shadow-sm focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Candy Button Action -->
+<button class="candy-button w-full py-5 bg-primary text-white text-xl outfit-eb rounded-lg border-2 border-[#1E293B] neo-shadow-sm transition-all transform hover:scale-[1.02] flex items-center justify-center gap-3" type="submit">
+                        Enter SchoolPop
+                        <span class="material-symbols-outlined" data-weight="fill">rocket_launch</span>
+</button>
+</form>
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t-2 border-[#1E293B] border-dashed"></div>
+<span class="flex-shrink mx-4 text-on-surface-variant font-bold text-sm">OR JOIN THE COOL KIDS</span>
+<div class="flex-grow border-t-2 border-[#1E293B] border-dashed"></div>
+</div>
+<!-- Social/Alt Actions -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-white border-2 border-[#1E293B] rounded-lg hover:bg-surface-container-low transition-all active:translate-y-1">
+<img alt="" class="w-5 h-5" data-alt="clean minimal google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNr3YnkZG7O4iI9M5LnAuApa15Kz2b2mGchCXAnKI5k9S5hE1q95Tv2ELuMr8Poh0vRPLRflWEtCRtAGueo1fd25ji8sRyTLnFTovA2usm9icjy7fxp19FVfOeKDOOpBFc_TizqPYU3GxloDyS7NoBtUaUuvDxpZxtt3iXCHHU_fuA0OtsJ-WO1tAIl7xaHtZcLPrk5hwk8gUHxSa-P2aGwUqLk3QvLWpjfplU1GKhcmj0kY9GmlY08_44PW-Aa_sYb4qZ4TAvG8E"/>
+<span class="font-bold text-[#1E293B]">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-white border-2 border-[#1E293B] rounded-lg hover:bg-surface-container-low transition-all active:translate-y-1">
+<span class="material-symbols-outlined text-[#1E293B]" data-weight="fill">ios</span>
+<span class="font-bold text-[#1E293B]">Apple</span>
+</button>
+</div>
+<p class="text-center font-bold text-[#1E293B]">
+                    New here? 
+                    <a class="text-secondary underline decoration-2 underline-offset-4 hover:text-primary transition-colors" href="#">Start your journey!</a>
+</p>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-12 text-center space-y-4">
+<p class="text-sm font-bold text-on-surface-variant">© 2024 SchoolPop. Built for the bold.</p>
+<div class="flex justify-center gap-6 text-sm font-bold text-[#1E293B]">
+<a class="hover:text-secondary transition-colors" href="#">Privacy</a>
+<a class="hover:text-secondary transition-colors" href="#">Terms</a>
+<a class="hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+</footer>
+</main>
+<!-- Asymmetric Vibe Overlays -->
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary rounded-full opacity-10 blur-3xl -z-20"></div>
+<div class="absolute top-0 right-0 w-full h-full pointer-events-none -z-10">
+<div class="absolute top-[10%] right-[15%] w-12 h-12 bg-quaternary rounded-lg transform -rotate-12 border-2 border-[#1E293B] shadow-sm"></div>
+</div>
+</body></html>

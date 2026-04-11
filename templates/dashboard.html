@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere | Dashboard{% endblock %}
+
+{% block content %}
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 p-6 md:p-8 pb-20 md:pb-8">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex flex-col gap-6 w-64 shrink-0">
+        <div class="bg-surface-container-low border-2 border-[#1E293B] rounded-xl p-4 neo-shadow-sm">
+            <div class="flex flex-col gap-2">
+                <a class="flex items-center gap-3 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] rounded-lg p-3 font-bold font-headline"
+                    href="/dashboard">
+                    <span class="material-symbols-outlined">grid_view</span> Home
+                </a>
+                <a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg"
+                    href="/feed">
+                    <span class="material-symbols-outlined">dynamic_feed</span> Feed
+                </a>
+                <a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg"
+                    href="/clubs">
+                    <span class="material-symbols-outlined">group</span> Clubs
+                </a>
+                <a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg"
+                    href="/calendar">
+                    <span class="material-symbols-outlined">calendar_month</span> Events
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Feed Content -->
+    <div class="flex-1 flex flex-col gap-8">
+        <header>
+            <h1 class="text-5xl font-black font-headline tracking-tighter text-[#1E293B] mb-2 uppercase">Hey, {{
+                current_user.name.split()[0] }}! 👋</h1>
+            <p class="text-xl font-medium text-on-surface-variant">Your SchoolSphere world is buzzing today.</p>
+        </header>
+
+        <!-- Quick Links -->
+        <section class="flex flex-wrap gap-4">
+            <a class="flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] neo-shadow-sm font-bold candy-button"
+                href="/feed">
+                <span class="material-symbols-outlined text-sm">dynamic_feed</span> New Posts
+            </a>
+            <a class="flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] neo-shadow-sm font-bold candy-button"
+                href="/clubs">
+                <span class="material-symbols-outlined text-sm">rocket_launch</span> Explore Clubs
+            </a>
+            <a class="flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] neo-shadow-sm font-bold candy-button"
+                href="/calendar">
+                <span class="material-symbols-outlined text-sm">calendar_month</span> Events
+            </a>
+        </section>
+
+        <!-- Recent Posts -->
+        <div class="flex flex-col gap-6">
+            {% if posts %}
+            {% for post in posts %}
+            <div class="neo-card p-6 rounded-2xl relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-lg border-2 border-[#1E293B] flex items-center justify-center font-bold text-white text-lg"
+                        style="background: {{ post.avatar_color }}">
+                        {{ post.author_name[0] }}
+                    </div>
+                    <div>
+                        <h3 class="font-black font-headline text-lg text-[#1E293B]">{{ post.author_name }}</h3>
+                        <span
+                            class="text-xs font-bold uppercase tracking-widest 
+                                {% if post.author_role == 'teacher' %}text-[#34D399]{% else %}text-[#8B5CF6]{% endif %}">
+                            {{ post.author_role }}
+                        </span>
+                    </div>
+                </div>
+                <p class="text-on-surface-variant font-medium mb-4">{{ post.content }}</p>
+                {% if post.image_url %}
+                <div class="mb-4 rounded-xl border-2 border-[#1E293B] overflow-hidden">
+                    <img src="{{ post.image_url }}" alt="Post image" class="w-full h-auto object-cover max-h-96">
+                </div>
+                {% endif %}
+                <div class="flex items-center gap-6 text-[#1E293B]">
+                    <span class="flex items-center gap-1 font-bold text-sm">
+                        <span class="material-symbols-outlined text-lg"
+                            style="font-variation-settings: 'FILL' 1; color: #F472B6;">favorite</span>
+                        {{ post.like_count }}
+                    </span>
+                    <span class="flex items-center gap-1 font-bold text-sm">
+                        <span class="material-symbols-outlined text-lg">comment</span>
+                        {{ post.comment_count }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="neo-card p-8 rounded-2xl text-center">
+                <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">forum</span>
+                <h3 class="font-headline font-bold text-xl mb-2">No posts yet!</h3>
+                <p class="text-on-surface-variant mb-4">Be the first to share something with your school.</p>
+                <a href="/feed"
+                    class="inline-block bg-[#8B5CF6] text-white px-6 py-3 rounded-lg border-2 border-[#1E293B] neo-shadow-xs font-bold candy-button">Go
+                    to Feed</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Sidebar Widgets -->
+    <aside class="w-full md:w-80 flex flex-col gap-8">
+        <!-- My Clubs -->
+        <section class="flex flex-col gap-4">
+            <h2 class="text-2xl font-black font-headline tracking-tight text-[#1E293B] flex items-center gap-2">
+                <span class="material-symbols-outlined">group</span> My Clubs
+            </h2>
+            {% if my_clubs %}
+            {% for club in my_clubs %}
+            <a href="/clubs/{{ club.id }}"
+                class="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-[#1E293B] neo-shadow-xs hover:-translate-y-1 transition-all">
+                <div class="w-10 h-10 rounded-md flex items-center justify-center text-white border-2 border-[#1E293B]"
+                    style="background: {{ club.color }}">
+                    <span class="material-symbols-outlined">{{ club.icon }}</span>
+                </div>
+                <div>
+                    <p class="font-bold leading-none">{{ club.name }}</p>
+                    <p class="text-[10px] font-semibold opacity-60">{{ club.member_count }} members</p>
+                </div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div class="bg-white border-2 border-[#1E293B] rounded-lg p-4 neo-shadow-xs text-center">
+                <p class="text-sm text-on-surface-variant">You haven't joined any clubs yet.</p>
+                <a href="/clubs" class="text-[#8B5CF6] font-bold text-sm hover:underline">Explore Clubs →</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="flex flex-col gap-4">
+            <h2 class="text-2xl font-black font-headline tracking-tight text-[#1E293B] flex items-center gap-2">
+                <span class="material-symbols-outlined">calendar_today</span> Upcoming
+            </h2>
+            <div class="bg-[#FFFDF5] border-2 border-[#1E293B] rounded-2xl neo-shadow-sm overflow-hidden">
+                <div class="bg-[#F472B6] p-4 border-b-2 border-[#1E293B]">
+                    <span class="font-black font-headline text-white uppercase tracking-wider">Events</span>
+                </div>
+                <div class="p-4 flex flex-col gap-4">
+                    {% if events %}
+                    {% for event in events[:3] %}
+                    <div class="flex gap-4 items-center group cursor-pointer">
+                        <div
+                            class="w-12 h-14 bg-[#8B5CF6] text-white border-2 border-[#1E293B] rounded-lg flex flex-col items-center justify-center neo-shadow-xs shrink-0">
+                            <span class="text-[10px] font-bold uppercase">{{ event.event_date[5:7] }}</span>
+                            <span class="text-xl font-black">{{ event.event_date[8:10] }}</span>
+                        </div>
+                        <div>
+                            <h4
+                                class="font-black font-headline text-[#1E293B] leading-none group-hover:text-[#F472B6] transition-colors">
+                                {{ event.title }}</h4>
+                            <p class="text-sm font-medium text-on-surface-variant">{{ event.event_time or '' }} {% if
+                                event.location %}• {{ event.location }}{% endif %}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p class="text-sm text-on-surface-variant text-center py-2">No upcoming events.</p>
+                    {% endif %}
+                </div>
+                <div class="p-3 bg-surface-container border-t-2 border-[#1E293B]">
+                    <a href="/calendar"
+                        class="block w-full py-2 text-sm font-black font-headline uppercase tracking-widest text-[#1E293B] hover:text-[#8B5CF6] transition-colors text-center">View
+                        All Events</a>
+                </div>
+            </div>
+        </section>
+    </aside>
+</div>
+{% endblock %}

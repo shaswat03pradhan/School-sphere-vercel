@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere | Events Calendar{% endblock %}
+
+{% block content %}
+<div class="p-6 md:p-10 max-w-7xl mx-auto w-full">
+    <!-- Page Header -->
+    <section class="mb-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="relative">
+                <div class="absolute -top-6 -left-6 w-16 h-16 bg-[#a02d70] opacity-10 rounded-full blur-xl"></div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-[#1E293B] font-headline uppercase">Events <br/> <span class="text-[#6a37d4]">Calendar</span></h1>
+                <p class="mt-4 text-xl font-medium text-[#515c70] max-w-md font-body">Stay in the loop with what's happening on campus. From pizza nights to exam preps.</p>
+            </div>
+
+            <!-- Filter Pill Chips -->
+            <div class="flex flex-wrap gap-3 items-center" id="event-filters">
+                <button onclick="filterEvents('all', this)" class="filter-btn px-6 py-2 bg-[#1E293B] text-white rounded-full font-bold border-2 border-[#1E293B] transition-all hover:bg-white hover:text-[#1E293B]" data-active-class="bg-[#1E293B] text-white" data-inactive-class="bg-white text-[#1E293B]">All Events</button>
+                <button onclick="filterEvents('club', this)" class="filter-btn px-6 py-2 bg-white text-[#1E293B] rounded-full font-bold border-2 border-[#1E293B] hover:bg-[#ae8dff] transition-all" data-active-class="bg-[#ae8dff] text-[#1E293B]" data-inactive-class="bg-white text-[#1E293B]">Clubs</button>
+                <button onclick="filterEvents('academic', this)" class="filter-btn px-6 py-2 bg-white text-[#1E293B] rounded-full font-bold border-2 border-[#1E293B] hover:bg-[#ffc0db] transition-all" data-active-class="bg-[#ffc0db] text-[#1E293B]" data-inactive-class="bg-white text-[#1E293B]">Academics</button>
+                <button onclick="filterEvents('social', this)" class="filter-btn px-6 py-2 bg-white text-[#1E293B] rounded-full font-bold border-2 border-[#1E293B] hover:bg-[#fcc025] transition-all" data-active-class="bg-[#fcc025] text-[#1E293B]" data-inactive-class="bg-white text-[#1E293B]">Social</button>
+                {% if current_user.role == 'teacher' %}
+                <button onclick="document.getElementById('event-form').classList.toggle('hidden')" class="px-6 py-2 bg-[#34D399] text-[#1E293B] rounded-full font-black border-2 border-[#1E293B] hover:translate-x-1 hover:translate-y-1 transition-all shadow-[4px_4px_0px_0px_#1E293B] hover:shadow-none ml-4 flex items-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined">add</span> Create
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Creation Form (Teacher Only) -->
+    {% if current_user.role == 'teacher' %}
+    <div id="event-form" class="hidden mb-12">
+        <div class="neo-card p-6 rounded-2xl max-w-4xl mx-auto border-2 border-[#1E293B] bg-white shadow-[8px_8px_0px_0px_#1E293B]">
+            <h3 class="font-headline font-black text-2xl mb-6">Create New Event</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-sm font-bold mb-2">Event Title *</label>
+                    <input id="event-title"
+                        class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium bg-[#f4f6ff]"
+                        placeholder="Science Fair" type="text" />
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Date *</label>
+                    <input id="event-date"
+                        class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium bg-[#f4f6ff]"
+                        type="date" />
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Time</label>
+                    <input id="event-time"
+                        class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium bg-[#f4f6ff]"
+                        type="time" />
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Location</label>
+                    <input id="event-location"
+                        class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium bg-[#f4f6ff]"
+                        placeholder="Main Hall" type="text" />
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">Category</label>
+                    <select id="event-category"
+                        class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium bg-[#f4f6ff]">
+                        <option value="general">General</option>
+                        <option value="academic">Academic</option>
+                        <option value="club">Club</option>
+                        <option value="social">Social</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-bold mb-2">Description</label>
+                <textarea id="event-description"
+                    class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium resize-none bg-[#f4f6ff]"
+                    rows="3" placeholder="What's the event about?"></textarea>
+            </div>
+            <button onclick="createEvent()"
+                class="bg-[#8B5CF6] text-white px-8 py-3 rounded-xl font-bold border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-wide cursor-pointer">
+                Create Event
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Calendar Container -->
+    <div class="bg-[#ecf1ff] border-2 border-[#1E293B] rounded-2xl overflow-hidden shadow-[8px_8px_0px_0px_#1E293B] mb-16">
+        <!-- Calendar Header Navigation -->
+        <div class="bg-white border-b-2 border-[#1E293B] p-6 flex items-center justify-between">
+            <h2 class="text-3xl font-black font-headline text-[#1E293B]" id="calendar-header">October 2024</h2>
+            <div class="flex gap-4">
+                <button class="w-12 h-12 flex items-center justify-center border-2 border-[#1E293B] rounded-lg bg-white hover:bg-[#dee8ff] transition-all active:translate-y-0.5 cursor-pointer" onclick="changeMonth(-1)">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button class="w-12 h-12 flex items-center justify-center border-2 border-[#1E293B] rounded-lg bg-white hover:bg-[#dee8ff] transition-all active:translate-y-0.5 cursor-pointer" onclick="changeMonth(1)">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid View -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-px bg-[#1E293B]" id="calendar-grid">
+            <!-- Day Labels -->
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Sun</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Mon</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Tue</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Wed</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Thu</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Fri</div>
+            <div class="bg-[#d5e3ff] p-4 text-center font-black font-headline uppercase text-xs tracking-widest border-b-2 border-[#1E293B]">Sat</div>
+
+            <!-- The calendar days will be generated dynamically by JS -->
+        </div>
+    </div>
+
+    <!-- Featured Highlight Section (Asymmetric) -->
+    <section class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-8">
+        <div class="md:col-span-7 bg-[#ECF1FF] border-2 border-[#1E293B] p-8 rounded-2xl relative overflow-hidden shadow-[8px_8px_0px_0px_#1E293B]">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-[#FBBF24] rounded-full opacity-20"></div>
+            <span class="inline-block px-4 py-1 bg-[#6a37d4] text-white font-black text-xs rounded-full border-2 border-[#1E293B] mb-4 uppercase">Featured Speaker</span>
+            <h3 class="text-4xl font-black font-headline text-[#1E293B] mb-4 leading-tight">Future of Tech <br/> with Elon Musk? (Wait, actually just Prof. Smith)</h3>
+            <p class="text-[#515c70] font-body mb-6 text-lg">Join us for an unconventional talk about why the internet might actually be a series of tubes. Snacks provided by the CS department.</p>
+            <div class="flex items-center gap-4">
+                <button class="bg-[#1E293B] text-white px-8 py-3 rounded-lg font-black font-headline border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#8B5CF6] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">Remind Me</button>
+            </div>
+        </div>
+        
+        <!-- Next Upcoming Events Side List -->
+        <div class="md:col-span-5 space-y-6">
+            {% for event in events[:2] %}
+            <div class="bg-opacity-30 border-2 border-[#1E293B] p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] {{ loop.cycle('rotate-2', '-rotate-1') }} transition-transform hover:rotate-0" 
+                 style="background-color: {{ loop.cycle('#ffc0db', '#fcc025') }};">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="material-symbols-outlined text-4xl">{{ loop.cycle('auto_awesome', 'campaign') }}</span>
+                    <span class="font-black text-[#1E293B] opacity-30 text-2xl font-headline">0{{ loop.index }}</span>
+                </div>
+                <h4 class="text-2xl font-black font-headline mb-2">{{ event.title }}</h4>
+                <p class="font-bold text-[#1E293B]">{{ event.description or 'Join us for this exciting event!' }}</p>
+                <div class="mt-4 flex gap-2">
+                    {% if current_user.role == 'teacher' %}
+                    <button onclick="deleteEvent({{ event.id }})" class="bg-white border border-[#1E293B] px-3 py-1 rounded-md text-xs font-bold hover:bg-[#f74b6d] hover:text-white transition-colors">Delete</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% if not events %}
+            <div class="bg-[#ffc0db] border-2 border-[#1E293B] p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] rotate-2 transition-transform hover:rotate-0">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="material-symbols-outlined text-4xl">calendar_today</span>
+                </div>
+                <h4 class="text-2xl font-black font-headline mb-2">No Upcoming Events</h4>
+                <p class="font-bold text-[#1E293B]">Check back soon!</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const allEventsArray = {{ events | tojson | safe }};
+let currentFilter = 'all';
+
+let currentYear = new Date().getFullYear();
+let currentMonth = new Date().getMonth(); 
+
+const categoryColors = {
+    'club': { bg: 'bg-[#ae8dff]', border: 'border-[#1E293B]' },
+    'academic': { bg: 'bg-[#ffc0db]', border: 'border-[#1E293B]' },
+    'social': { bg: 'bg-[#fcc025]', border: 'border-[#1E293B]' },
+    'general': { bg: 'bg-[#34D399]', border: 'border-[#1E293B]' }
+};
+
+function renderCalendar() {
+    const grid = document.getElementById('calendar-grid');
+    const header = document.getElementById('calendar-header');
+    
+    const date = new Date(currentYear, currentMonth, 1);
+    const monthName = date.toLocaleString('default', { month: 'long' });
+    header.innerText = `${monthName} ${currentYear}`;
+    
+    const firstDayIndex = date.getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+    
+    while (grid.children.length > 7) {
+        grid.removeChild(grid.lastChild);
+    }
+    
+    for(let i = firstDayIndex; i > 0; i--) {
+         const div = document.createElement('div');
+         div.className = "bg-[#ecf1ff] bg-opacity-50 min-h-[160px] p-4 text-[#515c70] font-bold opacity-30";
+         div.innerText = prevMonthDays - i + 1;
+         grid.appendChild(div);
+    }
+    
+    for(let i = 1; i <= daysInMonth; i++) {
+         const div = document.createElement('div');
+         
+         const curDayDateStr = `${currentYear}-${String(currentMonth+1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+         
+         const evtSpan = document.createElement('span');
+         evtSpan.className = "text-xl font-black font-headline block mb-2";
+         evtSpan.innerText = i;
+         
+         div.appendChild(evtSpan);
+         
+         let hasHighPriority = false;
+         
+         const dayEvents = allEventsArray.filter(e => {
+             if (e.event_date !== curDayDateStr) return false;
+             if (currentFilter !== 'all' && e.category !== currentFilter) return false;
+             return true;
+         });
+         if(dayEvents.length > 0) {
+              const eventsContainer = document.createElement('div');
+              eventsContainer.className = "space-y-2 flex-grow";
+              
+              dayEvents.forEach((ev, idx) => {
+                   let colorSchema = categoryColors[ev.category] || categoryColors['general'];
+                   const eDiv = document.createElement('div');
+                   
+                   if (idx === 0 && dayEvents.length === 1 && (i % 3 === 0)) {
+                        hasHighPriority = true;
+                        div.className = "bg-white min-h-[160px] p-4 border-4 border-[#F472B6] shadow-[inset_0_0_20px_rgba(244,114,182,0.1)] transition-all hover:bg-[#f4f6ff] relative z-10 flex flex-col gap-2";
+                        evtSpan.classList.add("text-[#F472B6]");
+                        
+                        eDiv.className = `text-[10px] ${colorSchema.bg} border-2 border-[#1E293B] p-2 rounded-lg font-black shadow-[2px_2px_0px_0px_#1E293B]`;
+                        eDiv.innerHTML = `<div class="uppercase tracking-wider">${ev.title}</div>`;
+                        if(ev.event_time || ev.location) {
+                            eDiv.innerHTML += `<div class="text-[#1E293B] opacity-80 font-bold mt-1">${ev.event_time || ''} ${ev.event_time && ev.location?'•':''} ${ev.location || ''}</div>`;
+                        }
+                        
+                        const notif = document.createElement('div');
+                        notif.className = "absolute -top-3 -right-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#F472B6] border-2 border-[#1E293B] text-white text-[10px] font-black";
+                        notif.innerText = "!";
+                        div.appendChild(notif);
+                   } else {
+                        eDiv.className = `text-[10px] ${colorSchema.bg} border border-[#1E293B] p-1 rounded-md font-bold truncate cursor-pointer hover:opacity-80`;
+                        eDiv.title = ev.title;
+                        eDiv.innerText = ev.title;
+                   }
+                   eventsContainer.appendChild(eDiv);
+              });
+              
+              div.appendChild(eventsContainer);
+         }
+         
+         if(!hasHighPriority) {
+             div.className = "bg-white min-h-[160px] p-4 transition-all hover:bg-[#f4f6ff] relative group flex flex-col gap-2";
+         }
+         
+         grid.appendChild(div);
+    }
+    
+    const remainingCells = 42 - (firstDayIndex + daysInMonth);
+    if(remainingCells < 14) { 
+        for(let i = 1; i <= remainingCells; i++) {
+             const div = document.createElement('div');
+             div.className = "bg-[#ecf1ff] bg-opacity-50 min-h-[160px] p-4 text-[#515c70] font-bold opacity-30";
+             div.innerText = i;
+             grid.appendChild(div);
+        }
+    }
+}
+
+function changeMonth(delta) {
+    currentMonth += delta;
+    if(currentMonth > 11) {
+       currentMonth = 0;
+       currentYear++;
+    } else if(currentMonth < 0) {
+       currentMonth = 11;
+       currentYear--;
+    }
+    renderCalendar();
+}
+
+function filterEvents(category, buttonElement) {
+    currentFilter = category;
+    
+    // Update button styling
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        const inactiveClass = btn.getAttribute('data-inactive-class');
+        const activeClass = btn.getAttribute('data-active-class');
+        
+        // Reset all to their specific inactive styling
+        btn.className = 'filter-btn px-6 py-2 rounded-full font-bold border-2 border-[#1E293B] transition-all ' + inactiveClass;
+    });
+    
+    const activeClass = buttonElement.getAttribute('data-active-class');
+    buttonElement.className = 'filter-btn px-6 py-2 rounded-full font-bold border-2 border-[#1E293B] transition-all ' + activeClass;
+    
+    renderCalendar();
+}
+
+document.addEventListener('DOMContentLoaded', renderCalendar);
+</script>
+{% endblock %}

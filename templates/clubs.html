@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}SchoolSphere | Clubs{% endblock %}
+
+{% block content %}
+<div class="max-w-screen-xl mx-auto px-6 py-12 pb-20 md:pb-12 relative">
+    <!-- Decorative -->
+    <div
+        class="absolute top-20 -left-20 w-64 h-64 bg-primary-container opacity-20 rounded-full blur-3xl pointer-events-none">
+    </div>
+    <div
+        class="absolute top-40 right-10 w-32 h-32 bg-secondary-container opacity-30 rotate-12 pointer-events-none rounded-xl">
+    </div>
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+            <h1 class="text-5xl md:text-6xl font-black font-headline tracking-tighter text-[#1E293B] mb-2">
+                Clubs & <span class="text-[#8B5CF6]">Communities</span>
+            </h1>
+            <p class="text-xl text-on-surface-variant font-medium">Find your tribe. Join a club that matches your
+                passion.</p>
+        </div>
+    </div>
+
+    <!-- Clubs Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for club in clubs %}
+        <div
+            class="bg-white border-2 border-[#1E293B] rounded-2xl overflow-hidden neo-shadow-sm hover:-translate-y-1 transition-transform">
+            <!-- Club Header -->
+            <div class="h-32 relative flex items-center justify-center" style="background: {{ club.color }}20;">
+                <span class="material-symbols-outlined text-6xl" style="color: {{ club.color }};">{{ club.icon }}</span>
+                <div
+                    class="absolute top-3 right-3 bg-white border-2 border-[#1E293B] rounded-full px-3 py-1 text-xs font-black">
+                    {{ club.member_count }} members
+                </div>
+            </div>
+            <!-- Club Body -->
+            <div class="p-6">
+                <h3 class="text-2xl font-black font-headline text-[#1E293B] mb-2">{{ club.name }}</h3>
+                <p class="text-on-surface-variant font-medium text-sm mb-6 line-clamp-2">{{ club.description }}</p>
+                <div class="flex gap-3">
+                    <a href="/clubs/{{ club.id }}"
+                        class="flex-1 text-center py-3 bg-white border-2 border-[#1E293B] rounded-lg font-bold text-sm neo-shadow-xs candy-button hover:bg-surface-container-low transition-colors">
+                        View Club
+                    </a>
+                    {% if club.is_member %}
+                    <button onclick="leaveClub({{ club.id }})"
+                        class="py-3 px-4 bg-error-container border-2 border-[#1E293B] rounded-lg font-bold text-sm neo-shadow-xs candy-button">
+                        Leave
+                    </button>
+                    {% else %}
+                    <button onclick="joinClub({{ club.id }})"
+                        class="py-3 px-6 bg-[#8B5CF6] text-white border-2 border-[#1E293B] rounded-lg font-bold text-sm neo-shadow-xs candy-button">
+                        Join
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

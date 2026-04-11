@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venc/
+.venv/
+env/
+.env
+
+# Database
+schoolsphere.db
+
+# Flask/Static
+static/uploads/*
+!static/uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

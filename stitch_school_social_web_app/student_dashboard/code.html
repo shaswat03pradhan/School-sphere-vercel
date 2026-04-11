@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SchoolPop | Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface-variant": "#515c70",
+                "secondary": "#a02d70",
+                "secondary-container": "#ffc0db",
+                "outline": "#6c778c",
+                "on-tertiary": "#fff1db",
+                "tertiary-fixed-dim": "#edb210",
+                "primary-fixed": "#ae8dff",
+                "secondary-dim": "#912063",
+                "on-tertiary-container": "#563e00",
+                "error-container": "#f74b6d",
+                "on-error": "#ffefef",
+                "on-tertiary-fixed-variant": "#614700",
+                "inverse-primary": "#a078ff",
+                "inverse-surface": "#040e1f",
+                "error": "#b41340",
+                "on-primary-fixed-variant": "#370086",
+                "on-primary-fixed": "#000000",
+                "tertiary-fixed": "#fcc025",
+                "on-secondary": "#ffeff3",
+                "surface-container-highest": "#cdddfe",
+                "primary-dim": "#5e26c7",
+                "on-secondary-fixed": "#690045",
+                "surface-variant": "#cdddfe",
+                "surface-tint": "#6a37d4",
+                "primary": "#6a37d4",
+                "tertiary-dim": "#674b00",
+                "inverse-on-surface": "#929db4",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#ecf1ff",
+                "surface-container": "#dee8ff",
+                "on-tertiary-fixed": "#3d2b00",
+                "background": "#f4f6ff",
+                "surface": "#f4f6ff",
+                "on-secondary-fixed-variant": "#922164",
+                "primary-fixed-dim": "#a27cff",
+                "primary-container": "#ae8dff",
+                "on-error-container": "#510017",
+                "surface-bright": "#f4f6ff",
+                "surface-container-high": "#d5e3ff",
+                "tertiary": "#755600",
+                "on-background": "#242f41",
+                "tertiary-container": "#fcc025",
+                "on-surface": "#242f41",
+                "error-dim": "#a70138",
+                "surface-dim": "#c3d5f8",
+                "on-primary-container": "#2b006e",
+                "on-primary": "#f8f0ff",
+                "secondary-fixed-dim": "#ffabd1",
+                "secondary-fixed": "#ffc0db",
+                "outline-variant": "#a2adc4",
+                "on-secondary-container": "#86155a"
+            },
+            fontFamily: {
+                headline: ["Outfit", "sans-serif"],
+                body: ["Plus Jakarta Sans", "sans-serif"],
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .dot-grid {
+            background-image: radial-gradient(#1E293B 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-color: #FFFDF5;
+        }
+        .sticker-card:hover {
+            transform: rotate(-2deg) scale(1.02);
+        }
+        .candy-button {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .candy-button:active {
+            transform: translateY(2px) scale(0.98);
+        }
+    </style>
+</head>
+<body class="dot-grid font-body text-on-background min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full border-b-2 border-[#1E293B] sticky top-0 z-50 bg-[#FFFDF5] dark:bg-slate-900">
+<div class="flex justify-between items-center w-full px-6 h-20 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-[#8B5CF6] uppercase dark:text-[#AE8DFF] font-headline">SchoolPop</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#8B5CF6] border-b-4 border-[#8B5CF6] pb-1 font-bold font-headline tracking-tight hover:text-[#F472B6] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold font-headline tracking-tight hover:text-[#F472B6] transition-colors duration-200" href="#">Clubs</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold font-headline tracking-tight hover:text-[#F472B6] transition-colors duration-200" href="#">Calendar</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold font-headline tracking-tight hover:text-[#F472B6] transition-colors duration-200" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#1E293B] hover:text-[#F472B6] transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#1E293B] hover:text-[#F472B6] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-[#1E293B] overflow-hidden bg-primary-container">
+<img alt="Student avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a cheerful diverse student with curly hair against a colorful vibrant background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtRcbH9WaKf8njME-Cv2hdf98aSlszCT9ib2qZ8tHUmrsGAlo41MLqWPsF0oIB3C-RgmizzCG4kHMZqvGZEajBn54JanzyK_jCsP6e-YHmslB2Anm1cQye_ijA25CZvf8wBH1LTA5npOfRMDs3psSLwb2zff2klHPLdQq2J0ifvfXCsnlL1QNkO3vPuObIEcXDcllnhw8RMO2BF6Ukv4XnruF2_fxyl_0sqAFmRKVU7KnV45H-wY1e-Zik55_0jDwP6Yy_Vq9xZjs"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-screen-2xl mx-auto flex flex-col md:flex-row gap-8 p-6 md:p-8">
+<!-- SideNav Column (Hidden on mobile) -->
+<aside class="hidden lg:flex flex-col gap-6 w-64 shrink-0">
+<div class="bg-surface-container-low border-2 border-[#1E293B] rounded-xl p-4 shadow-[4px_4px_0px_0px_#1E293B]">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] rounded-lg p-3 font-bold font-headline" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                        Home
+                    </a>
+<a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                        Clubs
+                    </a>
+<a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                        Events
+                    </a>
+<a class="flex items-center gap-3 text-[#1E293B] p-3 font-bold font-headline hover:bg-[#F472B6] hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                        Profile
+                    </a>
+</div>
+</div>
+<button class="bg-[#8B5CF6] text-white border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] py-4 rounded-xl font-headline font-black text-lg active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
+                Create Event
+            </button>
+</aside>
+<!-- Main Feed Content -->
+<div class="flex-1 flex flex-col gap-8">
+<header>
+<h1 class="text-5xl font-black font-headline tracking-tighter text-[#1E293B] mb-2 uppercase">Hey, Alex! 👋</h1>
+<p class="text-xl font-medium text-on-surface-variant">Your campus world is buzzing today.</p>
+</header>
+<!-- Quick Links (Candy Buttons) -->
+<section class="flex flex-wrap gap-4">
+<a class="candy-button flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] font-bold" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="rocket_launch">rocket_launch</span>
+                    New Clubs
+                </a>
+<a class="candy-button flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] font-bold" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+                    Library
+                </a>
+<a class="candy-button flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] font-bold" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="campaign">campaign</span>
+                    Daily News
+                </a>
+<a class="candy-button flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-full border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] font-bold" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="stadium">stadium</span>
+                    Sports
+                </a>
+</section>
+<!-- Central Feed -->
+<div class="grid grid-cols-1 @container gap-6">
+<!-- Feed Post 1 -->
+<div class="sticker-card bg-white border-2 border-[#1E293B] shadow-[8px_8px_0px_0px_#1E293B] p-6 rounded-2xl transition-all relative overflow-hidden">
+<div class="absolute -top-4 -right-4 w-16 h-16 bg-[#FBBF24] rounded-full border-2 border-[#1E293B] flex items-center justify-center rotate-12">
+<span class="material-symbols-outlined text-on-surface" data-icon="star" data-weight="fill">star</span>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-lg border-2 border-[#1E293B] bg-secondary-container p-1">
+<img alt="Club logo" class="w-full h-full object-cover rounded-md" data-alt="Minimalist geometric logo design for a creative student organization on a clean pastel pink background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJQ78XdK07NzcV9i3DfcNRLeGGrN-MdgQRh4iW9ViTbeqLEWfiVGbL_Pwi_b5Y5BMK72HfqY1Ei3-FxWTESNEwW-MsEsIGDSOy3VYl_T1SuZ4_OeKH3R8fcqI2OUTgA5t98M20ByMo5q-VadHwli_IWUZyme-IFL3FTztSTUcrsw-gaBw61hd6hTZOZ_pNuBCuinqwsI4F_ypyJD8BEIM_cbBKEgmi6VexsRQmAmQG8eBmU2W38bv90WHHPI5KnlHh62mRz_xTeJw"/>
+</div>
+<div>
+<h3 class="font-black font-headline text-lg text-[#1E293B]">Art Collective</h3>
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Announcement</span>
+</div>
+</div>
+<h2 class="text-2xl font-black font-headline text-[#1E293B] mb-2 leading-tight">Mural Painting this Saturday! 🎨</h2>
+<p class="text-on-surface-variant font-medium mb-6">Join us at the North Wing to help create the new 'Campus Pride' mural. All supplies provided. No experience needed!</p>
+<div class="w-full h-48 rounded-xl border-2 border-[#1E293B] overflow-hidden mb-6">
+<img alt="Mural art" class="w-full h-full object-cover" data-alt="Vibrant abstract colorful mural painting on a large concrete wall with high contrast street art style and bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7Zam6XWqzpO8DPSE6HrCmuU92fD0QRkU3s4xpRqR3tp_v0sNgxMru8tPmQFOKxgirB8N_NJgUNlC8tjuA90A5W4l7H6xVVWuIQ6pOE_PRIKI7mj_XWUvDY678KRf433XGGSWR9nbM59DZ7EQoUKZgcZ4YIgpGyOVJf65FfouRnl2dAil6SMkLqalE0WLb_Bmn0b4R8cCWwu_PJGmajWgPvwqxkJRxx_5PM01Rq_bdvVbmjqhLKHUnGeVOI8ElrRXE91uohI5i7Zk"/>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-[#1E293B] bg-primary overflow-hidden">
+<img alt="User 1" data-alt="Portrait of a male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjzmx_uoXC7R9WPMx5oevDFv7X5zG7mHzEthtsnHKPL03_qGs7VDUyBmBVQpIePgmVPmiPuOFmJFDFHCTMN4cPf5v6GjlDFj38OWx1_3lZEJnSm8ssW3NTgI7NSVnbo5kZd4tzhI7ITa51eP8h9xeG1QsmU9zohGSn35_1WZflq4h3x4fydMQPVK-FSII-fKKOm_GEEI-P-ZL3WM7gkZ2W1S6OfUrBz52Ib_GbUbkP-zYwKmBI2Vz4vZh1bMvLlUfyCRvvYp5yuLI"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-[#1E293B] bg-secondary overflow-hidden">
+<img alt="User 2" data-alt="Portrait of a female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALfgYD0dn7CPtopsm0NtFWkh5_AM_u8nGV81pIcVXIge0DwV3xnk6IFAmFZ3KL-P2QkwyvgV7CKhRFSvPotY9WJI5b-Lwr5C37q2ZVgJn5mIGkUKxWPM69W9vmaI5tc6CKyyFRUgtgtwYuCrBxGzOfJqZU-Qs0WrEp-HFXAR_2u0o7mXaeWJKPyrkjjmv4Dop5YU5rrfg875mduwCnLAykFkMDBEXIfDSdb2gli5cc3IPTM6nXt8SWyA_5oMnpiR_9LR7iNBOqGKc"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-[#1E293B] bg-tertiary flex items-center justify-center font-bold text-[10px]">+12</div>
+</div>
+<button class="bg-[#34D399] text-[#1E293B] border-2 border-[#1E293B] px-4 py-2 rounded-lg font-black font-headline shadow-[2px_2px_0px_0px_#1E293B] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">RSVP Now</button>
+</div>
+</div>
+<!-- Feed Post 2 -->
+<div class="sticker-card bg-white border-2 border-[#1E293B] shadow-[8px_8px_0px_0px_#1E293B] p-6 rounded-2xl transition-all relative">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-lg border-2 border-[#1E293B] bg-[#ECF1FF] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#8B5CF6] font-bold" data-icon="robot_2">robot_2</span>
+</div>
+<div>
+<h3 class="font-black font-headline text-lg text-[#1E293B]">Robotics Lab</h3>
+<span class="text-xs font-bold text-[#8B5CF6] uppercase tracking-widest">Update</span>
+</div>
+</div>
+<h2 class="text-2xl font-black font-headline text-[#1E293B] mb-2 leading-tight">The 'Bot-One' achieved stability! 🤖</h2>
+<p class="text-on-surface-variant font-medium">After 3 weeks of coding, our first bipedal bot successfully walked across the lab without falling. Team meeting at 5 PM.</p>
+</div>
+</div>
+</div>
+<!-- Sidebar Widgets -->
+<aside class="w-full md:w-80 flex flex-col gap-8">
+<!-- Upcoming Events Widget -->
+<section class="flex flex-col gap-4">
+<h2 class="text-2xl font-black font-headline tracking-tight text-[#1E293B] flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                    Upcoming
+                </h2>
+<div class="bg-[#FFFDF5] border-2 border-[#1E293B] rounded-2xl shadow-[4px_4px_0px_0px_#1E293B] overflow-hidden">
+<div class="bg-[#F472B6] p-4 border-b-2 border-[#1E293B] flex justify-between items-center">
+<span class="font-black font-headline text-white uppercase tracking-wider">May 2024</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-white cursor-pointer" data-icon="chevron_left">chevron_left</span>
+<span class="material-symbols-outlined text-white cursor-pointer" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<div class="flex gap-4 items-center group cursor-pointer">
+<div class="w-12 h-14 bg-[#8B5CF6] text-white border-2 border-[#1E293B] rounded-lg flex flex-col items-center justify-center shadow-[2px_2px_0px_0px_#1E293B] shrink-0">
+<span class="text-[10px] font-bold uppercase">Thu</span>
+<span class="text-xl font-black">16</span>
+</div>
+<div>
+<h4 class="font-black font-headline text-[#1E293B] leading-none group-hover:text-[#F472B6] transition-colors">Coding Sprints</h4>
+<p class="text-sm font-medium text-on-surface-variant">3:00 PM • Lab 4B</p>
+</div>
+</div>
+<div class="flex gap-4 items-center group cursor-pointer">
+<div class="w-12 h-14 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] rounded-lg flex flex-col items-center justify-center shadow-[2px_2px_0px_0px_#1E293B] shrink-0">
+<span class="text-[10px] font-bold uppercase">Fri</span>
+<span class="text-xl font-black">17</span>
+</div>
+<div>
+<h4 class="font-black font-headline text-[#1E293B] leading-none group-hover:text-[#F472B6] transition-colors">Pizza Party</h4>
+<p class="text-sm font-medium text-on-surface-variant">6:00 PM • Common Room</p>
+</div>
+</div>
+<div class="flex gap-4 items-center group cursor-pointer">
+<div class="w-12 h-14 bg-[#34D399] text-[#1E293B] border-2 border-[#1E293B] rounded-lg flex flex-col items-center justify-center shadow-[2px_2px_0px_0px_#1E293B] shrink-0">
+<span class="text-[10px] font-bold uppercase">Mon</span>
+<span class="text-xl font-black">20</span>
+</div>
+<div>
+<h4 class="font-black font-headline text-[#1E293B] leading-none group-hover:text-[#F472B6] transition-colors">Debate Finals</h4>
+<p class="text-sm font-medium text-on-surface-variant">10:00 AM • Main Hall</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container border-t-2 border-[#1E293B]">
+<button class="w-full py-2 text-sm font-black font-headline uppercase tracking-widest text-[#1E293B] hover:text-[#8B5CF6] transition-colors">View All Events</button>
+</div>
+</div>
+</section>
+<!-- Creative Tooltip (Asymmetric Shape) -->
+<div class="relative bg-[#ECF1FF] border-2 border-[#1E293B] p-6 rounded-2xl shadow-[4px_4px_0px_0px_#1E293B]">
+<div class="absolute -top-4 -left-4 w-12 h-12 bg-[#F472B6] rounded-lg border-2 border-[#1E293B] flex items-center justify-center -rotate-6">
+<span class="material-symbols-outlined text-white" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+</div>
+<h4 class="font-black font-headline text-[#1E293B] mb-2 mt-2">Study Hack!</h4>
+<p class="text-sm font-medium text-on-surface-variant">Use the library's third floor for zero-distraction focus sessions. High-speed Wi-Fi and comfy beanbags included!</p>
+</div>
+<!-- Stats/Progress -->
+<section class="bg-white border-2 border-[#1E293B] rounded-2xl p-6 shadow-[4px_4px_0px_0px_#1E293B]">
+<h3 class="font-black font-headline text-[#1E293B] mb-4 uppercase tracking-tight">Club Points</h3>
+<div class="flex flex-col gap-4">
+<div>
+<div class="flex justify-between text-sm font-bold mb-1">
+<span>Level 4 Adventurer</span>
+<span>80%</span>
+</div>
+<div class="w-full h-4 bg-surface-container border-2 border-[#1E293B] rounded-full overflow-hidden">
+<div class="h-full bg-[#8B5CF6]" style="width: 80%"></div>
+</div>
+</div>
+<p class="text-xs font-medium text-on-surface-variant italic">200 more points to reach the Master tier!</p>
+</div>
+</section>
+</aside>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-[#FBBF24] text-[#1E293B] rounded-full border-4 border-[#1E293B] shadow-[6px_6px_0px_0px_#1E293B] flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-all z-50">
+<span class="material-symbols-outlined text-3xl font-black" data-icon="add">add</span>
+</button>
+</body></html>

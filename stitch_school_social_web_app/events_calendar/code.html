@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#515c70",
+                    "secondary": "#a02d70",
+                    "secondary-container": "#ffc0db",
+                    "outline": "#6c778c",
+                    "on-tertiary": "#fff1db",
+                    "tertiary-fixed-dim": "#edb210",
+                    "primary-fixed": "#ae8dff",
+                    "secondary-dim": "#912063",
+                    "on-tertiary-container": "#563e00",
+                    "error-container": "#f74b6d",
+                    "on-error": "#ffefef",
+                    "on-tertiary-fixed-variant": "#614700",
+                    "inverse-primary": "#a078ff",
+                    "inverse-surface": "#040e1f",
+                    "error": "#b41340",
+                    "on-primary-fixed-variant": "#370086",
+                    "on-primary-fixed": "#000000",
+                    "tertiary-fixed": "#fcc025",
+                    "on-secondary": "#ffeff3",
+                    "surface-container-highest": "#cdddfe",
+                    "primary-dim": "#5e26c7",
+                    "on-secondary-fixed": "#690045",
+                    "surface-variant": "#cdddfe",
+                    "surface-tint": "#6a37d4",
+                    "primary": "#6a37d4",
+                    "tertiary-dim": "#674b00",
+                    "inverse-on-surface": "#929db4",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#ecf1ff",
+                    "surface-container": "#dee8ff",
+                    "on-tertiary-fixed": "#3d2b00",
+                    "background": "#f4f6ff",
+                    "surface": "#f4f6ff",
+                    "on-secondary-fixed-variant": "#922164",
+                    "primary-fixed-dim": "#a27cff",
+                    "primary-container": "#ae8dff",
+                    "on-error-container": "#510017",
+                    "surface-bright": "#f4f6ff",
+                    "surface-container-high": "#d5e3ff",
+                    "tertiary": "#755600",
+                    "on-background": "#242f41",
+                    "tertiary-container": "#fcc025",
+                    "on-surface": "#242f41",
+                    "error-dim": "#a70138",
+                    "surface-dim": "#c3d5f8",
+                    "on-primary-container": "#2b006e",
+                    "on-primary": "#f8f0ff",
+                    "secondary-fixed-dim": "#ffabd1",
+                    "secondary-fixed": "#ffc0db",
+                    "outline-variant": "#a2adc4",
+                    "on-secondary-container": "#86155a",
+                    "brand-pop": "#F472B6",
+                    "brand-yellow": "#FBBF24",
+                    "brand-black": "#1E293B",
+                    "brand-cream": "#FFFDF5"
+            },
+            fontFamily: {
+              'outfit': ['Outfit', 'sans-serif'],
+              'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f6ff; }
+        .neo-shadow { shadow-[4px_4px_0px_0px_#1E293B] }
+        .neo-shadow-lg { shadow-[8px_8px_0px_0px_#1E293B] }
+        .neo-shadow-pink { shadow-[4px_4px_0px_0px_#F472B6] }
+    </style>
+</head>
+<body class="bg-surface text-on-background">
+<!-- TopNavBar -->
+<header class="bg-[#FFFDF5] dark:bg-slate-900 w-full border-b-2 border-[#1E293B] sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 h-20 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-[#8B5CF6] uppercase dark:text-[#AE8DFF] font-outfit">SchoolPop</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-jakarta" href="#">Dashboard</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-jakarta" href="#">Clubs</a>
+<a class="text-[#8B5CF6] border-b-4 border-[#8B5CF6] pb-1 font-bold font-jakarta" href="#">Calendar</a>
+<a class="text-[#1E293B] dark:text-[#FFFDF5] font-semibold hover:text-[#F472B6] transition-colors duration-200 font-jakarta" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Student avatar" class="w-10 h-10 rounded-lg border-2 border-brand-black shadow-[2px_2px_0px_0px_#1E293B]" data-alt="Close up portrait of a friendly student with modern stylish glasses and a colorful backpack in a campus setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF67_uP9He3slG1lv9hPDATt9lWbrdYl_eFyPRTENo47lY_26oY-oo40h5IeAow64J68h4c2IKsU6p91-mBXLM6dxf7BRoU8i4C_7rhpBCv37fPzAxaDpxQJyVJ7SEcKrFMs8_i1zxlsqOpnw5v5hyTbxOgvmlZMs5kh_ci6vCLHPQ06hcdLlifiSW2HyKD1LFl-6FwCECoYkbn57xTSToM_x1m5KrozNgHGiurtb3I4p0qIEeIe2PLXIrr8o1o3J_Bz_4wAZZEhM"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-[#FFFDF5] dark:bg-slate-900 border-r-2 border-[#1E293B] py-6 gap-4 z-40">
+<div class="px-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg border-2 border-brand-black flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="school">school</span>
+</div>
+<div>
+<h2 class="text-xl font-black text-[#1E293B] dark:text-white font-outfit">SchoolPop</h2>
+<p class="text-xs font-bold text-on-surface-variant font-jakarta">Playful Campus</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-[#FFFDF5] p-3 mx-2 font-bold hover:bg-[#F472B6] hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-outfit">Home</span>
+</a>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-[#FFFDF5] p-3 mx-2 font-bold hover:bg-[#F472B6] hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-outfit">Clubs</span>
+</a>
+<div class="flex items-center gap-3 bg-[#FBBF24] text-[#1E293B] border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] rounded-lg p-3 mx-2 translate-x-1 translate-y-1 shadow-none">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-outfit">Events</span>
+</div>
+<a class="flex items-center gap-3 text-[#1E293B] dark:text-[#FFFDF5] p-3 mx-2 font-bold hover:bg-[#F472B6] hover:text-white transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-outfit">Profile</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-primary text-white border-2 border-brand-black p-3 rounded-lg font-bold shadow-[4px_4px_0px_0px_#1E293B] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    Create Event
+                </button>
+<button class="mt-4 flex items-center gap-3 text-[#1E293B] dark:text-[#FFFDF5] p-3 w-full font-bold hover:text-error transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-outfit">Log Out</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-6 md:p-10 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<section class="mb-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="relative">
+<div class="absolute -top-6 -left-6 w-16 h-16 bg-secondary opacity-10 rounded-full blur-xl"></div>
+<h1 class="text-5xl md:text-7xl font-black tracking-tighter text-brand-black font-outfit uppercase">Events <br/> <span class="text-primary">Calendar</span></h1>
+<p class="mt-4 text-xl font-medium text-on-surface-variant max-w-md font-jakarta">Stay in the loop with what's happening on campus. From pizza nights to exam preps.</p>
+</div>
+<!-- Filter Pill Chips -->
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 bg-brand-black text-white rounded-full font-bold border-2 border-brand-black transition-all hover:bg-white hover:text-brand-black">All Events</button>
+<button class="px-6 py-2 bg-white text-brand-black rounded-full font-bold border-2 border-brand-black hover:bg-primary-container transition-all">Clubs</button>
+<button class="px-6 py-2 bg-white text-brand-black rounded-full font-bold border-2 border-brand-black hover:bg-secondary-container transition-all">Academics</button>
+<button class="px-6 py-2 bg-white text-brand-black rounded-full font-bold border-2 border-brand-black hover:bg-tertiary-container transition-all">Social</button>
+</div>
+</div>
+</section>
+<!-- Calendar Container -->
+<div class="bg-surface-container-low border-2 border-brand-black rounded-2xl overflow-hidden shadow-[8px_8px_0px_0px_#1E293B]">
+<!-- Calendar Header Navigation -->
+<div class="bg-white border-b-2 border-brand-black p-6 flex items-center justify-between">
+<h2 class="text-3xl font-black font-outfit text-brand-black">October 2024</h2>
+<div class="flex gap-4">
+<button class="w-12 h-12 flex items-center justify-center border-2 border-brand-black rounded-lg bg-white hover:bg-surface-container transition-all active:translate-y-0.5">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border-2 border-brand-black rounded-lg bg-white hover:bg-surface-container transition-all active:translate-y-0.5">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Grid View -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-px bg-brand-black">
+<!-- Day Labels -->
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Mon</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Tue</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Wed</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Thu</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Fri</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Sat</div>
+<div class="bg-surface-container-high p-4 text-center font-black font-outfit uppercase text-xs tracking-widest border-b-2 border-brand-black">Sun</div>
+<!-- Calendar Cells: Empty/Past -->
+<div class="bg-surface-container-low/50 min-h-[160px] p-4 text-on-surface-variant font-bold opacity-30">27</div>
+<div class="bg-surface-container-low/50 min-h-[160px] p-4 text-on-surface-variant font-bold opacity-30">28</div>
+<div class="bg-surface-container-low/50 min-h-[160px] p-4 text-on-surface-variant font-bold opacity-30">29</div>
+<div class="bg-surface-container-low/50 min-h-[160px] p-4 text-on-surface-variant font-bold opacity-30">30</div>
+<!-- Active Month Cells -->
+<!-- Oct 1 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">1</span>
+<div class="space-y-2">
+<div class="text-[10px] bg-tertiary-container border border-brand-black p-1 rounded-md font-bold truncate">Web Dev Club</div>
+</div>
+</div>
+<!-- Oct 2 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">2</span>
+</div>
+<!-- Oct 3: High Priority (Pink Shadow) -->
+<div class="bg-white min-h-[160px] p-4 border-4 border-brand-pop shadow-[inset_0_0_20px_rgba(244,114,182,0.1)] transition-all hover:bg-surface-bright relative z-10">
+<span class="text-xl font-black font-outfit block mb-2">3</span>
+<div class="space-y-2">
+<div class="text-[10px] bg-secondary-container border-2 border-brand-black p-2 rounded-lg font-black shadow-[2px_2px_0px_0px_#F472B6]">MIDTERM GALA</div>
+<div class="text-[10px] text-on-surface-variant font-bold">6:00 PM • Auditorium</div>
+</div>
+<div class="absolute -top-3 -right-3">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-pop border-2 border-brand-black text-white text-[10px] font-black">!</span>
+</div>
+</div>
+<!-- Oct 4 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">4</span>
+<div class="text-[10px] bg-primary-container border border-brand-black p-1 rounded-md font-bold">Hackathon Kickoff</div>
+</div>
+<!-- Oct 5 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">5</span>
+</div>
+<!-- Oct 6 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">6</span>
+</div>
+<!-- Oct 7 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">7</span>
+</div>
+<!-- Oct 8 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">8</span>
+<div class="text-[10px] bg-[#34D399] border border-brand-black p-1 rounded-md font-bold">Soccer Practice</div>
+</div>
+<!-- Oct 9 -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">9</span>
+</div>
+<!-- Oct 10: High Priority -->
+<div class="bg-white min-h-[160px] p-4 border-4 border-brand-pop shadow-[inset_0_0_20px_rgba(244,114,182,0.1)] transition-all hover:bg-surface-bright relative z-10">
+<span class="text-xl font-black font-outfit block mb-2 text-brand-pop">10</span>
+<div class="space-y-2">
+<div class="text-[10px] bg-white border-2 border-brand-black p-2 rounded-lg font-black shadow-[4px_4px_0px_0px_#F472B6]">CAREER FAIR</div>
+</div>
+</div>
+<!-- Additional Placeholder Cells for Visual Depth -->
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">11</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">12</span>
+<div class="text-[10px] bg-brand-yellow border border-brand-black p-1 rounded-md font-bold">Pizza Party</div>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">13</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">14</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">15</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">16</span>
+<div class="text-[10px] bg-primary-container border border-brand-black p-1 rounded-md font-bold">Math Olympiad</div>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">17</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">18</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">19</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">20</span>
+</div>
+<div class="bg-white min-h-[160px] p-4 transition-all hover:bg-surface-bright relative group">
+<span class="text-xl font-black font-outfit block mb-2">21</span>
+</div>
+</div>
+</div>
+<!-- Featured Highlight Section (Asymmetric) -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<div class="md:col-span-7 bg-[#ECF1FF] border-2 border-brand-black p-8 rounded-2xl relative overflow-hidden shadow-[8px_8px_0px_0px_#1E293B]">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-yellow rounded-full opacity-20"></div>
+<span class="inline-block px-4 py-1 bg-primary text-white font-black text-xs rounded-full border-2 border-brand-black mb-4 uppercase">Featured Speaker</span>
+<h3 class="text-4xl font-black font-outfit text-brand-black mb-4 leading-tight">Future of Tech <br/> with Elon Musk? (Wait, actually just Prof. Smith)</h3>
+<p class="text-on-surface-variant font-jakarta mb-6 text-lg">Join us for an unconventional talk about why the internet might actually be a series of tubes. Snacks provided by the CS department.</p>
+<div class="flex items-center gap-4">
+<button class="bg-brand-black text-white px-8 py-3 rounded-lg font-black font-outfit border-2 border-brand-black shadow-[4px_4px_0px_0px_#8B5CF6] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Remind Me</button>
+<div class="flex -space-x-4">
+<img alt="avatar" class="w-10 h-10 rounded-full border-2 border-brand-black" data-alt="close up of a student smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2YT8nnJD_dFk-6gXuXbNES12Fh0wrjkB8Th2V_YkcaRwROuQ2RTET5H9xyn_FzOf6mJkZb_5kBLBl5JkxDYmQOtQLInzcYY6wE95emgVOd_A1BIVxu98QQCj3yWPoKR6SndC0ivfYQuuQ4acbwq-Hz1BfwkMOaw20etRG1PmqwhIFRFsSi6c1g4VQjr4H94K4IhlAuIvwg1-r4_NigIsHs-hO5wppLHzRRZi5z2jvcpOTrJeNOrX5UWDKmMPzatJpiw1DnMheUGA"/>
+<img alt="avatar" class="w-10 h-10 rounded-full border-2 border-brand-black" data-alt="close up of a student with a hat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ0fBc6bon4DNaEIobA67j99RijW4fQe4cs68TM7QhY4dV3eAxrb5_FszZip8gUc2ylyvZDvrpOHDq5dhI8zBj8w_SgkE4b4WchHObhnHwZc6ugLu86W-6QE7WnQhoaDDKO5uzH6coB_EgSp3yXhHgqpRCrlTRvBQwDEisqCi6DRnn6nCY62aoCVV23U4T8b3VrhYnIEKAI7TCWNZ4I5F4Rm72wDv__XAIQQRvZU6kMrK-6Ck9CTKGqfDItapEudxBySXqAbex6dU"/>
+<img alt="avatar" class="w-10 h-10 rounded-full border-2 border-brand-black" data-alt="close up of a girl student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFwUZ-rqFvDhmIhqTgETwK8NADqoyjyrruaTR2u3fmZrrkyLnOK6DItNJNgJQsLSvrZLOxOktw9nbsQXX8lBk2B3mq7hXWWbbDwDCLoXuItXXNVNYR4XqphSKryEZCUUeXNMDKrZpzZHEP-_AzMfsRygyGzTMNaKKtT1KSK2JQIQmPPebMQCagLKU0LySu7EihFPj1qxF03hCoJIhufoBdzTT5r6gP6VrPt1bRJ8zuxdM2BxJEtfQ8YmTZN3b0eS0Uqq4B5Ft2F0U"/>
+<div class="w-10 h-10 rounded-full bg-brand-cream border-2 border-brand-black flex items-center justify-center text-[10px] font-black">+42</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 space-y-6">
+<div class="bg-secondary-container border-2 border-brand-black p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] rotate-2 transition-transform hover:rotate-0">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-black text-brand-black opacity-30 text-2xl font-outfit">01</span>
+</div>
+<h4 class="text-2xl font-black font-outfit mb-2">Winter Formal</h4>
+<p class="font-bold text-on-secondary-container">Tickets go on sale next Monday! Be ready or be square.</p>
+</div>
+<div class="bg-tertiary-container border-2 border-brand-black p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] -rotate-1 transition-transform hover:rotate-0">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="campaign">campaign</span>
+<span class="font-black text-brand-black opacity-30 text-2xl font-outfit">02</span>
+</div>
+<h4 class="text-2xl font-black font-outfit mb-2">Debate Trials</h4>
+<p class="font-bold text-on-tertiary-container">Bring your best arguments and some throat lozenges.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#FFFDF5] border-t-4 border-brand-black flex justify-around items-center h-20 px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-black font-outfit">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-black font-outfit">Clubs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined font-variation-settings" data-icon="calendar_month" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="text-[10px] font-black font-outfit">Events</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-black font-outfit">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button (Contextual for Calendar) -->
+<button class="fixed bottom-24 right-6 w-16 h-16 bg-brand-pop text-white border-2 border-brand-black rounded-full shadow-[4px_4px_0px_0px_#1E293B] flex items-center justify-center group active:translate-y-1 active:shadow-none transition-all z-40 md:bottom-10 md:right-10 lg:hidden">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>
