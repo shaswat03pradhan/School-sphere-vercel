@@ -74,7 +74,7 @@
                     class="w-full px-4 py-3 border-2 border-[#1E293B] rounded-xl focus:ring-0 focus:border-[#8B5CF6] outline-none font-medium resize-none bg-[#f4f6ff]"
                     rows="3" placeholder="What's the event about?"></textarea>
             </div>
-            <button onclick="createEvent()"
+            <button onclick="executeCreateEvent()"
                 class="bg-[#8B5CF6] text-white px-8 py-3 rounded-xl font-bold border-2 border-[#1E293B] shadow-[4px_4px_0px_0px_#1E293B] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-wide cursor-pointer">
                 Create Event
             </button>
@@ -126,18 +126,27 @@
         
         <!-- Next Upcoming Events Side List -->
         <div class="md:col-span-5 space-y-6">
+            {% set cat_info = {
+                'club': {'color': '#ae8dff', 'icon': 'groups'},
+                'academic': {'color': '#ffc0db', 'icon': 'menu_book'},
+                'social': {'color': '#fcc025', 'icon': 'celebration'},
+                'general': {'color': '#34D399', 'icon': 'event'}
+            } %}
             {% for event in events[:2] %}
-            <div class="bg-opacity-30 border-2 border-[#1E293B] p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] {{ loop.cycle('rotate-2', '-rotate-1') }} transition-transform hover:rotate-0" 
-                 style="background-color: {{ loop.cycle('#ffc0db', '#fcc025') }};">
+            {% set info = cat_info.get(event.category, cat_info['general']) %}
+            <div class="bg-opacity-30 border-2 border-[#1E293B] p-6 rounded-2xl shadow-[6px_6px_0px_0px_#1E293B] {{ loop.cycle('rotate-1', '-rotate-1') }} transition-transform hover:rotate-0" 
+                 data-bg="{{ info.color }}"
+                 style="background-color: var(--bg-color, transparent);">
+                <script>document.currentScript.parentElement.style.setProperty('--bg-color', document.currentScript.parentElement.dataset.bg);</script>
                 <div class="flex justify-between items-start mb-4">
-                    <span class="material-symbols-outlined text-4xl">{{ loop.cycle('auto_awesome', 'campaign') }}</span>
+                    <span class="material-symbols-outlined text-4xl">{{ info.icon }}</span>
                     <span class="font-black text-[#1E293B] opacity-30 text-2xl font-headline">0{{ loop.index }}</span>
                 </div>
                 <h4 class="text-2xl font-black font-headline mb-2">{{ event.title }}</h4>
                 <p class="font-bold text-[#1E293B]">{{ event.description or 'Join us for this exciting event!' }}</p>
                 <div class="mt-4 flex gap-2">
                     {% if current_user.role == 'teacher' %}
-                    <button onclick="deleteEvent({{ event.id }})" class="bg-white border border-[#1E293B] px-3 py-1 rounded-md text-xs font-bold hover:bg-[#f74b6d] hover:text-white transition-colors">Delete</button>
+                    <button onclick="deleteEvent('{{ event.id }}')" class="bg-white border border-[#1E293B] px-3 py-1 rounded-md text-xs font-bold hover:bg-[#f74b6d] hover:text-white transition-colors">Delete</button>
                     {% endif %}
                 </div>
             </div>
@@ -154,11 +163,14 @@
         </div>
     </section>
 </div>
+<!-- Hidden data container for JS -->
+<div id="events-data" style="display: none;">{{ events | tojson | safe }}</div>
 {% endblock %}
 
 {% block scripts %}
 <script>
-const allEventsArray = {{ events | tojson | safe }};
+console.log('Calendar script block initialized');
+const allEventsArray = JSON.parse(document.getElementById('events-data').textContent);
 let currentFilter = 'all';
 
 let currentYear = new Date().getFullYear();
