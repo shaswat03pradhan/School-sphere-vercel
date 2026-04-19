@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SchoolSphere — School Life, But Louder</title>
+    <meta name="description" content="The only campus platform designed to turn your school's noise into a beautiful, organized buzz. Join clubs, get instant updates, and connect with your campus community." />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#f8f0ff",
+                        "on-error": "#ffefef",
+                        "on-secondary-fixed": "#690045",
+                        "error": "#b41340",
+                        "primary-dim": "#5e26c7",
+                        "surface-container": "#dee8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#563e00",
+                        "inverse-surface": "#040e1f",
+                        "secondary": "#F472B6",
+                        "on-primary-fixed-variant": "#370086",
+                        "primary-container": "#ae8dff",
+                        "surface-container-high": "#d5e3ff",
+                        "primary-fixed-dim": "#a27cff",
+                        "outline": "#6c778c",
+                        "on-secondary-fixed-variant": "#922164",
+                        "tertiary": "#FBBF24",
+                        "surface-tint": "#6a37d4",
+                        "error-container": "#f74b6d",
+                        "tertiary-dim": "#674b00",
+                        "primary-fixed": "#ae8dff",
+                        "on-background": "#1E293B",
+                        "on-surface": "#1E293B",
+                        "inverse-primary": "#a078ff",
+                        "tertiary-fixed": "#fcc025",
+                        "on-primary-fixed": "#000000",
+                        "surface-variant": "#cdddfe",
+                        "surface-dim": "#c3d5f8",
+                        "tertiary-fixed-dim": "#edb210",
+                        "surface-container-highest": "#cdddfe",
+                        "secondary-container": "#ffc0db",
+                        "on-tertiary": "#fff1db",
+                        "surface": "#FFFDF5",
+                        "tertiary-container": "#fcc025",
+                        "on-primary-container": "#2b006e",
+                        "error-dim": "#a078ff",
+                        "outline-variant": "#a2adc4",
+                        "background": "#FFFDF5",
+                        "inverse-on-surface": "#929db4",
+                        "on-surface-variant": "#515c70",
+                        "primary": "#8B5CF6",
+                        "secondary-dim": "#912063",
+                        "secondary-fixed-dim": "#ffabd1",
+                        "surface-bright": "#FFFDF5",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#510017",
+                        "surface-container-low": "#ecf1ff",
+                        "on-tertiary-fixed": "#3d2b00",
+                        "on-tertiary-fixed-variant": "#614700",
+                        "secondary-fixed": "#ffc0db",
+                        "on-secondary-container": "#86155a"
+                    },
+                    "fontFamily": {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dot-grid {
+            background-image: radial-gradient(#1E293B 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+        .blob-shape {
+            mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23FF0066' d='M44.7,-76.4C58.1,-69.2,69.2,-58.1,77.3,-44.7C85.4,-31.3,90.5,-15.7,89.2,-0.7C87.9,14.2,80.1,28.4,70.8,40.9C61.4,53.4,50.5,64.2,37.6,71.7C24.7,79.2,9.8,83.4,-5.1,82.3C-20,81.2,-34.9,74.7,-48.1,65.6C-61.3,56.5,-72.8,44.7,-79.6,30.8C-86.4,16.8,-88.4,0.7,-85.4,-14.8C-82.5,-30.3,-74.6,-45.1,-62.7,-56C-50.8,-66.9,-34.9,-73.8,-19.6,-77.3C-4.3,-80.8,10.4,-80.8,25.3,-79.9C40.2,-79,44.7,-76.4,44.7,-76.4Z' transform='translate(100 100)' /%3E%3C/svg%3E");
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+        }
+        .chunky-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(30,41,59,1);
+        }
+        .chunky-shadow-lg {
+            box-shadow: 8px 8px 0px 0px rgba(30,41,59,1);
+        }
+        .active-interaction:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(30,41,59,1);
+        }
+        .diagonal-split-pink {
+            clip-path: polygon(0 0, 100% 10%, 100% 90%, 0% 100%);
+        }
+
+        /* ── Animations ── */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(6deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+        @keyframes float-reverse {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-10px) rotate(-4deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+            50% { box-shadow: 0 0 24px 8px rgba(139, 92, 246, 0.15); }
+        }
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        @keyframes count-up {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-reverse { animation: float-reverse 5s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-slide-up { animation: slide-up 0.8s ease-out both; }
+        .animate-slide-up-delay { animation: slide-up 0.8s ease-out 0.2s both; }
+        .animate-slide-up-delay2 { animation: slide-up 0.8s ease-out 0.4s both; }
+        .animate-slide-in-right { animation: slide-in-right 0.8s ease-out 0.3s both; }
+        .animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+
+        /* Scroll-triggered animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.7s ease-out; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.7s ease-out; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            animation: marquee 20s linear infinite;
+        }
+
+        /* Mobile menu */
+        .mobile-menu { 
+            transform: translateX(100%); 
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .mobile-menu.open { transform: translateX(0); }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
+
+    <!-- ═══════════════════════════════ -->
+    <!-- TOP NAVIGATION                 -->
+    <!-- ═══════════════════════════════ -->
+    <header id="main-header" class="bg-[#FFFDF5]/80 backdrop-blur-md sticky top-0 z-50 border-b-2 border-on-background chunky-shadow">
+        <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+            <a href="/" class="text-2xl font-black tracking-tighter text-on-background font-headline">SchoolSphere</a>
+            <nav class="hidden md:flex gap-8">
+                <a id="nav-features" class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-secondary hover:translate-y-[-2px] transition-all" href="#features">Features</a>
+                <a id="nav-stories" class="text-on-surface font-semibold hover:text-secondary hover:translate-y-[-2px] transition-all" href="#stories">Stories</a>
+                <a id="nav-safety" class="text-on-surface font-semibold hover:text-secondary hover:translate-y-[-2px] transition-all" href="#safety">Safety</a>
+                <a id="nav-howto" class="text-on-surface font-semibold hover:text-secondary hover:translate-y-[-2px] transition-all" href="#howto">How It Works</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="/login" id="nav-login" class="hidden md:block font-bold text-on-surface hover:text-primary transition-colors">Log In</a>
+                <a href="/signup" id="nav-signup" class="bg-primary text-on-primary px-6 py-2 rounded-lg border-2 border-on-background chunky-shadow active-interaction font-bold inline-block">Get Started</a>
+                <!-- Mobile hamburger -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-on-background" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/30 z-[60] hidden"></div>
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-surface z-[70] border-l-2 border-on-background p-8 flex flex-col gap-6">
+        <button id="mobile-menu-close" class="self-end p-2" aria-label="Close menu">
+            <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+        <a class="text-xl font-bold text-primary" href="#features">Features</a>
+        <a class="text-xl font-bold text-on-surface" href="#stories">Stories</a>
+        <a class="text-xl font-bold text-on-surface" href="#safety">Safety</a>
+        <a class="text-xl font-bold text-on-surface" href="#howto">How It Works</a>
+        <hr class="border-outline-variant" />
+        <a href="/login" class="text-xl font-bold text-on-surface">Log In</a>
+        <a href="/signup" class="bg-primary text-on-primary px-6 py-3 rounded-lg border-2 border-on-background chunky-shadow font-bold text-center">Get Started</a>
+    </div>
+
+    <main>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- HERO SECTION                   -->
+        <!-- ═══════════════════════════════ -->
+        <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden pt-12 pb-20">
+            <div class="absolute inset-0 dot-grid -z-10"></div>
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative z-10">
+                    <span class="animate-wiggle inline-block bg-tertiary text-on-background px-4 py-1 border-2 border-on-background chunky-shadow mb-6 font-bold rotate-[-2deg]">🔥 FRESH FOR 2025</span>
+                    <h1 class="animate-slide-up font-headline text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-on-background mb-8">
+                        SCHOOL LIFE, <br />
+                        <span class="text-primary underline decoration-8 decoration-secondary">BUT LOUDER.</span>
+                    </h1>
+                    <p class="animate-slide-up-delay text-xl md:text-2xl font-medium text-on-surface-variant max-w-lg mb-10 leading-relaxed">
+                        The only campus platform designed to turn your school's noise into a beautiful, organized buzz.
+                    </p>
+                    <div class="animate-slide-up-delay2 flex flex-col sm:flex-row gap-6">
+                        <a href="/signup" id="hero-cta-join" class="bg-primary text-on-primary text-xl px-10 py-5 rounded-xl border-2 border-on-background chunky-shadow-lg active-interaction font-black tracking-tight group text-center animate-pulse-glow">
+                            Join the Club
+                            <span class="material-symbols-outlined align-middle ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </a>
+                        <a href="#features" id="hero-cta-magic" class="bg-white text-on-background text-xl px-10 py-5 rounded-xl border-2 border-on-background chunky-shadow-lg active-interaction font-black tracking-tight text-center">
+                            See the Magic ✨
+                        </a>
+                    </div>
+                </div>
+                <div class="relative flex justify-center items-center animate-slide-in-right">
+                    <!-- Decorative blobs -->
+                    <div class="absolute top-0 right-10 w-40 h-40 bg-secondary rounded-full border-2 border-on-background -z-10 opacity-20 blur-xl"></div>
+                    <div class="absolute bottom-10 left-0 w-32 h-32 bg-tertiary border-2 border-on-background -z-10 rotate-12 chunky-shadow animate-float-reverse"></div>
+                    <!-- Main Blob Image -->
+                    <div class="blob-shape w-full aspect-square max-w-md bg-primary p-2 border-2 border-on-background">
+                        <img alt="Diverse students collaborating on campus" class="w-full h-full object-cover" src="/static/images/hero_students.png" />
+                    </div>
+                    <!-- Floating Live Badge -->
+                    <div class="absolute bottom-0 right-0 md:right-10 bg-white p-4 rounded-xl border-2 border-on-background chunky-shadow animate-float max-w-[180px]">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-3 h-3 rounded-full bg-error animate-pulse"></div>
+                            <span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Live Now</span>
+                        </div>
+                        <p class="text-sm font-bold leading-tight">Basketball Final: Seniors vs Juniors 🔥</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- SCROLLING MARQUEE BANNER       -->
+        <!-- ═══════════════════════════════ -->
+        <div class="bg-on-background py-4 border-y-2 border-on-background overflow-hidden">
+            <div class="flex whitespace-nowrap marquee-track">
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">CLUBS & SOCIETIES</span>
+                <span class="text-tertiary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">CAMPUS BUZZ</span>
+                <span class="text-secondary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">REAL-TIME UPDATES</span>
+                <span class="text-primary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">EVENTS CALENDAR</span>
+                <span class="text-tertiary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">DOUBTS FORUM</span>
+                <span class="text-secondary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">STUDENT PROFILES</span>
+                <span class="text-primary text-2xl mx-4">★</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">CLUBS & SOCIETIES</span>
+                <span class="text-tertiary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">CAMPUS BUZZ</span>
+                <span class="text-secondary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">REAL-TIME UPDATES</span>
+                <span class="text-primary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">EVENTS CALENDAR</span>
+                <span class="text-tertiary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">DOUBTS FORUM</span>
+                <span class="text-secondary text-2xl mx-4">★</span>
+                <span class="text-surface font-headline font-black text-2xl tracking-tight mx-8">STUDENT PROFILES</span>
+                <span class="text-primary text-2xl mx-4">★</span>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- FEATURE SPLASH SECTION         -->
+        <!-- ═══════════════════════════════ -->
+        <section id="features" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-secondary diagonal-split-pink -z-20"></div>
+            <div class="absolute inset-0 bg-tertiary -z-30 mt-[-10%] translate-y-20"></div>
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="font-headline text-5xl md:text-7xl font-black text-on-primary tracking-tighter mb-4 drop-shadow-[4px_4px_0px_rgba(30,41,59,1)]">
+                        EVERYTHING IN ONE PLACE
+                    </h2>
+                    <p class="text-white/80 text-xl font-medium max-w-2xl mx-auto">Six powerful features designed for real campus life.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: Clubs -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform group">
+                        <div class="w-16 h-16 bg-primary rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-6 transition-transform">
+                            <span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">diversity_3</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Clubs & Societies</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            Find your tribe. From chess to coding, or urban gardening—join anything with a single tap.
+                        </p>
+                    </div>
+                    <!-- Card 2: Updates -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform md:translate-y-12 group" style="transition-delay: 0.1s;">
+                        <div class="w-16 h-16 bg-secondary rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-[-6deg] transition-transform">
+                            <span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Instant Updates</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            Never miss a room change or a surprise holiday again. Real-time pings straight to your lock screen.
+                        </p>
+                    </div>
+                    <!-- Card 3: Buzz -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform group" style="transition-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-tertiary rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-12 transition-transform">
+                            <span class="material-symbols-outlined text-on-background text-3xl" style="font-variation-settings: 'FILL' 1;">campaign</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Campus Buzz</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            The student-only feed where the best memes, lost items, and local gossip live safely.
+                        </p>
+                    </div>
+                </div>
+                <!-- Second Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                    <!-- Card 4: Doubts -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform group">
+                        <div class="w-16 h-16 bg-[#34D399] rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-[-6deg] transition-transform">
+                            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">quiz</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Doubts Forum</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            Stuck on a problem? Ask your campus. Subject-wise forums with instant answers from peers and teachers.
+                        </p>
+                    </div>
+                    <!-- Card 5: Calendar -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform md:translate-y-[-12px] group" style="transition-delay: 0.1s;">
+                        <div class="w-16 h-16 bg-[#3B82F6] rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-6 transition-transform">
+                            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Events Calendar</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            Every fest, exam, and club meetup in one beautiful timeline. Never double-book again.
+                        </p>
+                    </div>
+                    <!-- Card 6: Profiles -->
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg hover:translate-y-[-8px] transition-transform group" style="transition-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-[#EC4899] rounded-lg border-2 border-on-background flex items-center justify-center mb-6 chunky-shadow group-hover:rotate-[-12deg] transition-transform">
+                            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">person</span>
+                        </div>
+                        <h3 class="font-headline text-3xl font-black mb-4">Student Profiles</h3>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                            Badges, stats, GPA, clubs joined—your entire campus identity in one sleek card.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- STATS COUNTER STRIP            -->
+        <!-- ═══════════════════════════════ -->
+        <section class="py-16 bg-surface">
+            <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <p class="font-headline text-5xl md:text-6xl font-black text-primary counter" data-target="5000">0</p>
+                    <p class="text-on-surface-variant font-bold mt-2 text-lg">Students</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <p class="font-headline text-5xl md:text-6xl font-black text-secondary counter" data-target="120">0</p>
+                    <p class="text-on-surface-variant font-bold mt-2 text-lg">Clubs</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <p class="font-headline text-5xl md:text-6xl font-black text-tertiary-dim counter" data-target="850">0</p>
+                    <p class="text-on-surface-variant font-bold mt-2 text-lg">Events/Year</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <p class="font-headline text-5xl md:text-6xl font-black text-[#34D399] counter" data-target="99">0</p>
+                    <p class="text-on-surface-variant font-bold mt-2 text-lg">% Uptime</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- HOW IT WORKS                   -->
+        <!-- ═══════════════════════════════ -->
+        <section id="howto" class="py-32 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div class="reveal-left">
+                        <h2 class="font-headline text-5xl md:text-6xl font-black mb-12 tracking-tight">
+                            HOW TO <span class="bg-primary px-3 py-1 text-on-primary border-2 border-on-background chunky-shadow inline-block">POP</span> OFF
+                        </h2>
+                        <div class="space-y-12">
+                            <div class="flex gap-6 items-start group">
+                                <div class="shrink-0 w-16 h-16 bg-tertiary text-on-background font-headline text-3xl font-black flex items-center justify-center border-2 border-on-background chunky-shadow rotate-[-4deg] group-hover:rotate-[4deg] transition-transform">1</div>
+                                <div>
+                                    <h4 class="text-2xl font-black mb-2">Claim Your Handle</h4>
+                                    <p class="text-lg font-medium text-on-surface-variant">Verify with your student ID and grab your unique @handle before someone else does.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start group">
+                                <div class="shrink-0 w-16 h-16 bg-secondary text-on-primary font-headline text-3xl font-black flex items-center justify-center border-2 border-on-background chunky-shadow rotate-6 group-hover:rotate-[-6deg] transition-transform">2</div>
+                                <div>
+                                    <h4 class="text-2xl font-black mb-2">Tag Your Interests</h4>
+                                    <p class="text-lg font-medium text-on-surface-variant">Our AI builds your personalized campus map based on what you actually like to do.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start group">
+                                <div class="shrink-0 w-16 h-16 bg-primary text-on-primary font-headline text-3xl font-black flex items-center justify-center border-2 border-on-background chunky-shadow rotate-[-2deg] group-hover:rotate-[8deg] transition-transform">3</div>
+                                <div>
+                                    <h4 class="text-2xl font-black mb-2">Jump In</h4>
+                                    <p class="text-lg font-medium text-on-surface-variant">Start posting, joining, and leading. Your campus, your rules, your SchoolSphere.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative reveal-right">
+                        <div class="bg-surface-container-low p-8 border-2 border-on-background chunky-shadow-lg rounded-2xl">
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-secondary/20 rounded-full blur-2xl -z-10"></div>
+                            <img alt="SchoolSphere App Interface" class="rounded-xl border-2 border-on-background chunky-shadow w-full" src="/static/images/app_mockup.png" />
+                        </div>
+                        <!-- Star accent -->
+                        <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-tertiary border-2 border-on-background rounded-full flex items-center justify-center chunky-shadow animate-float-reverse">
+                            <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- STORIES / TESTIMONIALS         -->
+        <!-- ═══════════════════════════════ -->
+        <section id="stories" class="py-24 bg-surface-container-low">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-headline text-5xl md:text-7xl font-black tracking-tighter mb-4">
+                        WHAT STUDENTS <span class="text-secondary">SAY</span>
+                    </h2>
+                    <p class="text-on-surface-variant text-xl font-medium">Real stories from real campuses.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-primary border-2 border-on-background flex items-center justify-center text-white font-bold text-lg">A</div>
+                            <div>
+                                <p class="font-black">Aarav Patel</p>
+                                <p class="text-sm text-on-surface-variant font-medium">CS Major, Year 3</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed italic">
+                            "SchoolSphere literally saved my social life. I found the robotics club, met my study group, and now I run the coding society. All from one app."
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-tertiary text-xl">★★★★★</span>
+                        </div>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg md:translate-y-8" style="transition-delay: 0.1s;">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-secondary border-2 border-on-background flex items-center justify-center text-white font-bold text-lg">S</div>
+                            <div>
+                                <p class="font-black">Sneha Mehra</p>
+                                <p class="text-sm text-on-surface-variant font-medium">Art History, Year 2</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed italic">
+                            "The doubts forum is a game-changer. I asked about organic chem at 11 PM and had three answers by midnight. Teachers and students both chip in!"
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-tertiary text-xl">★★★★★</span>
+                        </div>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl border-2 border-on-background chunky-shadow-lg" style="transition-delay: 0.2s;">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-[#34D399] border-2 border-on-background flex items-center justify-center text-white font-bold text-lg">R</div>
+                            <div>
+                                <p class="font-black">Rahul Singh</p>
+                                <p class="text-sm text-on-surface-variant font-medium">Sports Captain, Year 4</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-on-surface-variant font-medium leading-relaxed italic">
+                            "Managing 4 sports teams used to be chaos. Now I post schedules, track events, and update 200+ people in one tap. Best. Tool. Ever."
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-tertiary text-xl">★★★★★</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- SAFETY SECTION                 -->
+        <!-- ═══════════════════════════════ -->
+        <section id="safety" class="py-24 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal-left">
+                        <span class="inline-block bg-[#34D399] text-on-background px-4 py-1 border-2 border-on-background chunky-shadow mb-6 font-bold">🛡️ SAFETY FIRST</span>
+                        <h2 class="font-headline text-5xl md:text-6xl font-black tracking-tight mb-8">
+                            YOUR <span class="text-[#34D399]">SAFE SPACE,</span><br/>
+                            GUARANTEED.
+                        </h2>
+                        <p class="text-xl text-on-surface-variant font-medium leading-relaxed mb-8">
+                            Every post, comment, and message passes through our intelligent content moderation system. Hate speech, bullying, and inappropriate content are caught before they're posted.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-[#34D399] rounded-full border-2 border-on-background flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+                                </div>
+                                <p class="text-lg font-bold">AI-powered content moderation on every post</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-[#34D399] rounded-full border-2 border-on-background flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+                                </div>
+                                <p class="text-lg font-bold">Teacher oversight with admin controls</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-[#34D399] rounded-full border-2 border-on-background flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+                                </div>
+                                <p class="text-lg font-bold">Zero profanity, zero bullying—real-time filtering</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-[#34D399] rounded-full border-2 border-on-background flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+                                </div>
+                                <p class="text-lg font-bold">Role-based access for students & teachers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal-right relative flex justify-center">
+                        <div class="bg-white p-10 rounded-2xl border-2 border-on-background chunky-shadow-lg max-w-sm">
+                            <div class="w-20 h-20 bg-[#34D399] rounded-full border-2 border-on-background flex items-center justify-center mx-auto mb-6 chunky-shadow">
+                                <span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+                            </div>
+                            <h3 class="font-headline text-3xl font-black text-center mb-3">Content Shield</h3>
+                            <p class="text-center text-on-surface-variant font-medium text-lg">Every message is screened in real-time before it reaches anyone's feed.</p>
+                            <div class="mt-6 bg-surface-container-low p-4 rounded-xl border-2 border-on-background">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="material-symbols-outlined text-error">block</span>
+                                    <span class="font-bold text-sm text-error line-through">Toxic message detected</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-[#34D399]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    <span class="font-bold text-sm text-[#34D399]">Clean content delivered ✓</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════ -->
+        <!-- FINAL CTA                      -->
+        <!-- ═══════════════════════════════ -->
+        <section id="cta" class="py-24 px-6">
+            <div class="max-w-5xl mx-auto bg-on-background text-surface p-12 md:p-20 rounded-[2rem] relative overflow-hidden text-center chunky-shadow-lg reveal">
+                <div class="absolute top-0 right-0 p-10 opacity-10">
+                    <span class="material-symbols-outlined text-[10rem]">rocket_launch</span>
+                </div>
+                <div class="absolute bottom-0 left-0 p-6 opacity-5">
+                    <span class="material-symbols-outlined text-[8rem]">auto_awesome</span>
+                </div>
+                <h2 class="font-headline text-4xl md:text-7xl font-black mb-8 leading-none tracking-tighter">
+                    JOIN 5,000+ <br />
+                    <span class="text-tertiary">STAY POPPIN'</span>
+                </h2>
+                <p class="text-xl md:text-2xl mb-12 text-surface-variant max-w-2xl mx-auto font-medium">
+                    The fastest growing student community. Don't be the last one to get the notification.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="/signup" id="cta-create-account" class="bg-primary text-on-primary text-2xl px-12 py-6 rounded-2xl border-2 border-surface chunky-shadow active-interaction font-black inline-block">
+                        Create Account
+                    </a>
+                    <a href="/login" id="cta-login" class="bg-transparent text-surface border-2 border-surface text-2xl px-12 py-6 rounded-2xl hover:bg-surface/10 transition-colors font-black inline-block">
+                        Log In
+                    </a>
+                </div>
+                <div class="mt-12 flex items-center justify-center gap-4 opacity-70">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-primary flex items-center justify-center text-white font-bold text-sm">A</div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-secondary flex items-center justify-center text-white font-bold text-sm">S</div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-[#34D399] flex items-center justify-center text-white font-bold text-sm">R</div>
+                    </div>
+                    <p class="font-bold">Built for Students & Teachers</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- FOOTER                         -->
+    <!-- ═══════════════════════════════ -->
+    <footer class="bg-surface border-t-2 border-on-background">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 max-w-7xl mx-auto gap-6">
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <div class="text-xl font-black text-on-background font-headline">SchoolSphere</div>
+                <p class="text-sm font-medium text-on-surface-variant">© 2025 SchoolSphere Inc. Built for the bold.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-8">
+                <a id="footer-privacy" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a id="footer-terms" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+                <a id="footer-safety" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#safety">Campus Safety</a>
+                <a id="footer-contact" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+            </nav>
+            <div class="flex gap-4">
+                <div class="w-10 h-10 bg-on-background flex items-center justify-center rounded-lg border-2 border-on-background chunky-shadow active-interaction group cursor-pointer">
+                    <span class="material-symbols-outlined text-surface group-hover:text-primary transition-colors text-xl">share</span>
+                </div>
+                <div class="w-10 h-10 bg-on-background flex items-center justify-center rounded-lg border-2 border-on-background chunky-shadow active-interaction group cursor-pointer">
+                    <span class="material-symbols-outlined text-surface group-hover:text-secondary transition-colors text-xl">mail</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- SCRIPTS                        -->
+    <!-- ═══════════════════════════════ -->
+    <script>
+        // ── Mobile Menu Toggle ──
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.remove('hidden');
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.add('hidden');
+        }
+        menuBtn.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        // Close on link click
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+        // ── Scroll Reveal ──
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ── Counter Animation ──
+        const counters = document.querySelectorAll('.counter');
+        let countersAnimated = false;
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.target);
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            counter.textContent = Math.floor(current).toLocaleString() + (counter.dataset.target === '99' ? '%' : '+');
+                        }, 16);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ── Smooth scroll for anchor links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ── Active nav highlight on scroll ──
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('header nav a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                link.classList.add('text-on-surface');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-primary', 'border-b-2', 'border-primary');
+                    link.classList.remove('text-on-surface');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
