@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'schoolsphere.db')
+DB_PATH = '/tmp/schoolsphere.db'
 
 def get_db():
     """Get a database connection with row factory."""
