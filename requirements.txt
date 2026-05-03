@@ -1,3 +1,7 @@
 flask
 werkzeug
 gunicorn
+psycopg2-binary
+python-dotenv
+google-genai
+apscheduler

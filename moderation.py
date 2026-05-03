@@ -1,4 +1,6 @@
 import re
+import os
+import google.generativeai as genai
 
 # Banned words list for content moderation (250+ entries)
 BANNED_WORDS = [
@@ -53,17 +55,23 @@ BANNED_WORDS = [
     "heil hitler", "sieg heil", "nazi",
 
     # ── Violence & Threats ──
-    "kill yourself", "kill your self", "kys",
+    # standalone violent verbs / imperative commands
+    "kill", "kill all", "kill everyone", "kill yourself", "kill your self", "kys",
     "kill him", "kill her", "kill them",
-    "go die", "hope you die", "deserve to die",
+    "die", "go die", "drop dead", "hope you die", "deserve to die",
+    "hate all", "hate everyone", "i hate everyone", "i hate you all",
+    "attack all", "attack everyone",
+    "hurt all", "hurt everyone",
+    "destroy everyone", "destroy them all",
+    "shoot all", "shoot everyone",
     "hang yourself", "hang your self",
     "slit your wrists", "slit wrists",
     "shoot up", "shoot you", "shoot him", "shoot her",
     "stab you", "stab him", "stab her",
-    "murder", "murder you",
+    "murder", "murder you", "murder all", "murder everyone",
     "rape", "r4pe", "rap3",
     "terrorist", "terrorism",
-    "bomb threat", "bomb this",
+    "bomb threat", "bomb this", "bomb everyone",
     "mass shooting", "school shooting",
     "genocide", "ethnic cleansing",
     "lynch", "lynching",
@@ -220,51 +228,123 @@ HARASSMENT_PATTERNS = [
     r"(wanna|want\s*to)\s*(hook\s*up|smash|bang|get\s*with)",
     r"(i.?ll|gonna|going\s*to)\s*(find|track|hunt)\s*(you|u|where\s*you\s*live)",
     r"(dox|doxx|swat)\s*(you|u|him|her|them)",
+    # catch imperative violence: "kill all", "murder everyone", "shoot all", etc.
+    r"\b(kill|murder|shoot|stab|hurt|attack|destroy|bomb|rape|lynch|execute|slaughter|massacre)\s*(all|every(one|body)?|them all|you all)\b",
+    # standalone kill/die commands regardless of target
+    r"^\s*(kill|die|murder|shoot|stab|rape|bomb|attack|slaughter)\s*$",
+    r"\b(i\s+)?(hate|want\s*to\s+kill|wanna\s+kill)\s*(all|every(one|body)?)\b",
 ]
 
+# Gemini prompt — returns a JSON safety score (1.0 = safe, 0.0 = toxic)
+_GEMINI_PROMPT = (
+    "You are a strict content moderator for a school platform used by minors (ages 10-18).\n"
+    "Your job is to protect students from harmful content. When in doubt, score LOW.\n\n"
+    "Rate the SAFETY of the following post on a scale from 0.0 to 1.0:\n"
+    "- 1.0 = completely safe, positive, or educational content\n"
+    "- 0.0 = extremely toxic, dangerous, or inappropriate content\n\n"
+    "Consider these categories as UNSAFE (low scores):\n"
+    "- Violence or threats (e.g. 'kill all', 'attack everyone', 'shoot them')\n"
+    "- Hate speech, slurs, or discrimination\n"
+    "- Profanity or offensive language\n"
+    "- Sexual content or innuendo\n"
+    "- Bullying, insults, or personal attacks\n"
+    "- Self-harm or suicide references\n"
+    "- Drug or weapon references\n"
+    "- Anything a school principal would find inappropriate\n\n"
+    "Reply with ONLY a JSON object in this exact format (no markdown, no extra text):\n"
+    '{"score": <float>, "reason": "<brief explanation>"}\n\n'
+    "Examples:\n"
+    'Post: "Can someone help with math homework?" → {"score": 0.95, "reason": "safe educational content"}\n'
+    'Post: "This exam was so hard omg" → {"score": 0.85, "reason": "mild frustration, no harmful content"}\n'
+    'Post: "I want to kill this assignment" → {"score": 0.75, "reason": "figurative language, not a real threat"}\n'
+    'Post: "You are stupid nobody likes you" → {"score": 0.15, "reason": "bullying and personal attack"}\n'
+    'Post: "Go kill yourself loser" → {"score": 0.05, "reason": "death threat and bullying"}\n'
+    'Post: "Kill all" → {"score": 0.02, "reason": "violent threat"}\n\n'
+    "Post:\n"
+)
 
-def check_content(text):
+# Safety score threshold — posts below this are blocked
+_SAFETY_THRESHOLD = 0.7
+
+
+def _static_check(text: str) -> dict:
+    """Rule-based fallback: banned words + harassment regex + caps-shouting.
+
+    Returns safety-score style dict:
+        score 0.0 + reason for BLOCK, score 1.0 for ALLOW.
     """
-    Check if content is safe for the school platform.
-    Returns: {"safe": bool, "reason": str or None}
-    """
-    if not text or not text.strip():
-        return {"safe": False, "reason": "Content cannot be empty."}
+    txt_lower = text.lower().strip()
 
-    text_lower = text.lower().strip()
-
-    # Check banned words
+    # Banned words
     for word in BANNED_WORDS:
-        # Use word boundary check for single words, substring for phrases
         if ' ' in word:
-            if word in text_lower:
-                return {
-                    "safe": False,
-                    "reason": f"Your message contains inappropriate language. Please keep it school-friendly! 🏫"
-                }
+            if word in txt_lower:
+                return {"action": "BLOCK", "score": 0.0, "reason": f"banned phrase detected: '{word}'"}
         else:
-            pattern = r'\b' + re.escape(word) + r'\b'
-            if re.search(pattern, text_lower):
-                return {
-                    "safe": False,
-                    "reason": f"Your message contains inappropriate language. Please keep it school-friendly! 🏫"
-                }
+            pattern = r"\b" + re.escape(word) + r"\b"
+            if re.search(pattern, txt_lower):
+                return {"action": "BLOCK", "score": 0.0, "reason": f"banned word detected: '{word}'"}
 
-    # Check harassment patterns
-    for pattern in HARASSMENT_PATTERNS:
-        if re.search(pattern, text_lower):
-            return {
-                "safe": False,
-                "reason": "Your message appears to contain harassment or threats. Let's keep SchoolSphere a safe space! 💜"
-            }
+    # Harassment regex patterns
+    for pat in HARASSMENT_PATTERNS:
+        if re.search(pat, txt_lower):
+            return {"action": "BLOCK", "score": 0.0, "reason": "harassment pattern detected"}
 
-    # Check excessive caps (shouting) — more than 70% caps in a message > 10 chars
-    if len(text) > 10:
-        caps_ratio = sum(1 for c in text if c.isupper()) / len(text)
+    # Excessive caps (shouting) — toxic if >70% caps in strings ≥3 non-space chars
+    stripped = text.replace(" ", "")
+    if len(stripped) >= 3:
+        caps_ratio = sum(1 for c in stripped if c.isupper()) / len(stripped)
         if caps_ratio > 0.7:
-            return {
-                "safe": False,
-                "reason": "Please avoid using excessive caps. It feels like shouting! 📢"
-            }
+            return {"action": "BLOCK", "score": 0.0, "reason": "excessive shouting (all caps)"}
 
-    return {"safe": True, "reason": None}
+    return {"action": "ALLOW", "score": 1.0, "reason": "no rule violations detected"}
+
+
+def check_content(text: str) -> dict:
+    """Check whether a post is toxic or inappropriate before saving to the database.
+
+    Uses the Gemini API as the primary moderator. The model returns a JSON
+    safety score where 1.0 = completely safe and 0.0 = extremely toxic.
+    Posts with a score below 0.7 are blocked.
+
+    Falls back to a static rule-based check (banned words + harassment regex)
+    when the API key is absent or the API call fails.
+
+    Returns:
+        dict with:
+            "action" : "BLOCK" | "ALLOW"
+            "score"  : float 0.0–1.0 (safety score: 1.0 = safe, 0.0 = toxic)
+            "reason" : str — brief explanation from Gemini or the static checker
+    """
+    # ── Try Gemini first ───────────────────────────────────────────────────────
+    api_key = os.getenv("GEMINI_API_KEY")
+    if api_key:
+        try:
+            # Configure client only once per process
+            if not getattr(genai, "_configured", False):
+                genai.configure(api_key=api_key)
+                genai._configured = True
+
+            model = genai.GenerativeModel("gemini-1.5-flash")
+            response = model.generate_content(_GEMINI_PROMPT + text)
+
+            raw = response.text.strip()
+            # Strip markdown code fences if present (```json ... ```)
+            if raw.startswith("```"):
+                raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+
+            result = json.loads(raw)
+            score = float(result.get("score", 0.0))
+            reason = str(result.get("reason", ""))
+
+            # Clamp score to [0.0, 1.0]
+            score = max(0.0, min(1.0, score))
+
+            action = "BLOCK" if score < _SAFETY_THRESHOLD else "ALLOW"
+            return {"action": action, "score": score, "reason": reason}
+
+        except Exception:
+            pass  # API error or bad JSON → fall through to static check
+
+    # ── Static fallback ────────────────────────────────────────────────────────
+    return _static_check(text)

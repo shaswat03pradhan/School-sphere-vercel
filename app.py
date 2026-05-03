@@ -6,12 +6,16 @@ from moderation import check_content
 from functools import wraps
 import random
 import os
+from ai_bot import start_bot_scheduler
 
 app = Flask(__name__)
 app.secret_key = 'schoolsphere-hackathon-secret-2024'
 
 # Ensure database is initialized even when running via gunicorn
 init_db()
+
+if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
+    start_bot_scheduler()
 
 UPLOAD_FOLDER = os.path.join(app.root_path, 'static', 'uploads')
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -419,8 +423,10 @@ def create_post():
     if content:
         # Moderate content
         mod_result = check_content(content)
-        if not mod_result['safe']:
-            return jsonify({"error": mod_result['reason'], "flagged": True}), 400
+        if mod_result.get('action') == 'BLOCK':
+            score = mod_result.get('score', 0.0)
+            reason = mod_result.get('reason', 'Safety violation')
+            return jsonify({"error": f"Content blocked by moderation. Reason: {reason} (Score: {score:.2f})", "flagged": True}), 400
 
     db = get_db()
     db.execute(
@@ -463,8 +469,10 @@ def create_comment(post_id):
 
     # Moderate content
     mod_result = check_content(content)
-    if not mod_result['safe']:
-        return jsonify({"error": mod_result['reason'], "flagged": True}), 400
+    if mod_result.get('action') == 'BLOCK':
+        score = mod_result.get('score', 0.0)
+        reason = mod_result.get('reason', 'Safety violation')
+        return jsonify({"error": f"Content blocked by moderation. Reason: {reason} (Score: {score:.2f})", "flagged": True}), 400
 
     db = get_db()
     db.execute(
@@ -642,7 +650,12 @@ def moderate_content():
     data = request.get_json()
     content = data.get('content', '')
     result = check_content(content)
-    return jsonify(result)
+    # Adapt to expected frontend format
+    safe = result.get('action') == 'ALLOW'
+    reason = result.get('reason') if not safe else None
+    if not safe and reason:
+        reason = f"{reason} (Score: {result.get('score', 0.0):.2f})"
+    return jsonify({"safe": safe, "reason": reason, "score": result.get('score', 0.0)})
 
 
 # ═══════════════════════════════
@@ -703,8 +716,10 @@ def create_doubt():
         return jsonify({'error': 'Invalid subject'}), 400
 
     mod_result = check_content(content)
-    if not mod_result['safe']:
-        return jsonify({'error': mod_result['reason'], 'flagged': True}), 400
+    if mod_result.get('action') == 'BLOCK':
+        score = mod_result.get('score', 0.0)
+        reason = mod_result.get('reason', 'Safety violation')
+        return jsonify({'error': f"Content blocked by moderation. Reason: {reason} (Score: {score:.2f})", 'flagged': True}), 400
 
     db = get_db()
     db.execute(
@@ -726,8 +741,10 @@ def answer_doubt(doubt_id):
         return jsonify({'error': 'Answer content is required'}), 400
 
     mod_result = check_content(content)
-    if not mod_result['safe']:
-        return jsonify({'error': mod_result['reason'], 'flagged': True}), 400
+    if mod_result.get('action') == 'BLOCK':
+        score = mod_result.get('score', 0.0)
+        reason = mod_result.get('reason', 'Safety violation')
+        return jsonify({'error': f"Content blocked by moderation. Reason: {reason} (Score: {score:.2f})", 'flagged': True}), 400
 
     db = get_db()
     doubt = db.execute('SELECT * FROM doubts WHERE id = ?', (doubt_id,)).fetchone()
